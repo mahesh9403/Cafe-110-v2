@@ -1927,6 +1927,7 @@ footer {
   margin: 0; padding: 0; border: 0;
   background: #0C0804; color: var(--cream);
   overflow: hidden;
+  cursor: auto; /* dialog is top-layer; custom JS cursor can't paint over it, so show the native one */
 }
 .gallery-lightbox[open] { display: flex; align-items: center; justify-content: center; }
 .gallery-lightbox::backdrop { background: rgba(12,8,4,0.8); }

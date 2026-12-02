@@ -14,20 +14,24 @@ var RECOMMENDATIONS = {
   // img is optional: without one the card shows a gold icon tile (e.g. drinks with no photo yet).
   // badge defaults to "Bestseller".
   food: [
-    { name: 'Peri Peri Paneer Rice Bowl', img: '/img/dishes/peri-peri-paneer-rice-bowl-cafe-oneten.webp?v=2611', w: 720, h: 1280 },
-    { name: 'French Toast', img: '/img/dishes/french-toast-cafe-oneten.webp?v=2611', w: 608, h: 1080 },
-    { name: 'Assorted Bread Basket', img: '/img/dishes/assorted-bread-basket-cafe-oneten.webp?v=2611', w: 1280, h: 720 }
+    { name: 'Truffle Mushroom Burger', img: '/img/dishes/truffle-mushroom-burger-sq-cafe-oneten.webp?v=2612', w: 900, h: 900 },
+    { name: 'Artichoke & Spinach Pizza', img: '/img/dishes/artichoke-spinach-pizza-sq-cafe-oneten.webp?v=2612', w: 900, h: 900 },
+    { name: 'Aglio e Olio Spaghetti', img: '/img/dishes/aglio-e-olio-sq-cafe-oneten.webp?v=2612', w: 900, h: 900 },
+    { name: 'Cajun Paneer Rice Bowl', img: '/img/dishes/cajun-paneer-rice-bowl-cafe-oneten.webp?v=2612', w: 720, h: 1280 },
+    { name: 'Paneer Steak & Mash', img: '/img/dishes/paneer-steak-mash-cafe-oneten.webp?v=2612', w: 720, h: 1280 }
   ],
   drinks: [
-    { name: 'Date Night' },
-    { name: 'Pistachio Latte' },
-    { name: 'Mont Blanc' },
-    { name: 'Biscoff Velvet' }
+    { name: 'Mont Blanc', img: '/img/dishes/mont-blanc-cafe-oneten.webp?v=2612', w: 720, h: 1280 },
+    { name: 'Earl Grey Cloud Matcha', img: '/img/dishes/earl-grey-cloud-matcha-cafe-oneten.webp?v=2612', w: 720, h: 1280 },
+    { name: 'Pistachio Latte', img: '/img/dishes/pistachio-latte-cafe-oneten.webp?v=2612', w: 720, h: 1280 },
+    { name: '100 Plus', img: '/img/dishes/100-plus-cafe-oneten.webp?v=2612', w: 720, h: 1280 }
   ],
   desserts: [
-    { name: 'Belgian Slice', img: '/img/dishes/belgian-slice-cafe-oneten.webp?v=2611', w: 720, h: 1280 },
-    { name: 'Deconstructed Tiramisu', img: '/img/dishes/deconstructed-tiramisu-cafe-oneten.webp?v=2611', w: 1084, h: 1600 },
-    { name: 'Crème Brûlée' }
+    { name: 'Pistachio Raspberry', img: '/img/dishes/pistachio-raspberry-cafe-oneten.webp?v=2612', w: 720, h: 1280 },
+    { name: 'Medovik', img: '/img/dishes/medovik-cafe-oneten.webp?v=2612', w: 720, h: 1280 },
+    { name: 'Lamington', img: '/img/dishes/lamington-cafe-oneten.webp?v=2612', w: 720, h: 1280 },
+    { name: 'Crème Brûlée', img: '/img/dishes/creme-brulee-cafe-oneten.webp?v=2612', w: 720, h: 1280 },
+    { name: 'Belgian Slice', img: '/img/dishes/belgian-slice-cafe-oneten.webp?v=2612', w: 720, h: 1280 }
   ]
 };
 

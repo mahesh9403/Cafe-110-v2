@@ -71,8 +71,10 @@ Version-2/
 ├── img/
 │   ├── heroes/                Hero WebPs: hero-day-*, menu-hero-nov-* (current), menu-hero-* (old, kept),
 │   │                          story/visit/faq heroes (desktop + mobile)
-│   ├── dishes/                Dish photos (WebP) used on home, gallery and /table/ recommendations
-│   ├── interior/              4 interior/exterior shots for the gallery
+│   ├── dishes/                Dish photos (WebP): home signature dishes + /table/ recommendations
+│   │                          (14 Dec-2026 dishes/drinks + 3 "-sq" square crops for the rec cards)
+│   ├── gallery/               33 gallery-page photos from the Dec 2026 client shoot (WebP, EXIF baked)
+│   ├── interior/              4 interior/exterior shots (home + gallery "space")
 │   ├── menu-pages/            Menu modal pages: food-1..11, bev-1..5, dessert-1..6 (WebP)
 │   ├── logo/ favicon/ og/ story/    logo, icons (+manifest icons), OG image 1200x630, story images
 ├── src-assets/                NOT served. Source masters (see src-assets/README.md)
@@ -243,7 +245,7 @@ All three families are **self-hosted woff2** in `/fonts/`; the live pages load n
 | `--font-script` | Dancing Script | `dancing-script-400/600/700.woff2` |
 
 - **How they load:** the 13 `@font-face` rules are at the top of `css/style.css` (L2-14, `font-display: swap`). Each public page preloads three files in `<head>` (`story/index.html`: `dancing-script-700`, `cormorant-garamond-400`, `jost-300`, all `as="font" type="font/woff2" crossorigin`).
-- **CSS is non-blocking:** `<link rel="preload" href="/css/style.css?v=2611c" as="style" onload="this.onload=null;this.rel='stylesheet'">` with a `<noscript>` fallback.
+- **CSS is non-blocking:** `<link rel="preload" href="/css/style.css?v=2612a" as="style" onload="this.onload=null;this.rel='stylesheet'">` with a `<noscript>` fallback.
 - **No Google Fonts.** All fonts are self-hosted woff2 in `/fonts/` (the CSP is `font-src 'self'`, so a Google Fonts link would be blocked). `404.html` used to link Google Fonts; that was removed on 24 Nov 2026 because it loads `style.css`, which already has the `@font-face` rules.
 - **Table pages:** they don't load `style.css`, so `css/table.css` starts with its own copy of the same 13 `@font-face` rules (added 24 Nov 2026). If you add or change a font file, update both `style.css` and `table.css`.
 
@@ -285,7 +287,9 @@ This is what the November 2026 refresh did (`OneTen Menu November.pdf`, 26 pages
 3. Counts are automatic: the `1/4` counters and the "Four drinks we love right now" subtitle come from each list's length. An **empty list hides its row**.
 4. `table/index.html` holds only the three empty `<ul data-recs="food|drinks|desserts">` lists; all cards are rendered by JS, so there is nothing to mirror in HTML.
 5. New photo: put a WebP in `img/dishes/` named `<dish>-cafe-oneten.webp` (JPEG master in `src-assets/`).
-6. Bump `table.js?v=` on `/table/` and `/table/feedback/` (currently `2611i`).
+6. Bump `table.js?v=` on `/table/` and `/table/feedback/` (currently `2612b`).
+
+Current picks (Dec 2026, from the client): food (Truffle Mushroom Burger, Artichoke & Spinach Pizza, Aglio e Olio Spaghetti, Cajun Paneer Rice Bowl, Paneer Steak & Mash), drinks (Mont Blanc, Earl Grey Cloud Matcha, Pistachio Latte, 100 Plus — Root Beer Float pending a photo), desserts (Pistachio Raspberry, Medovik, Lamington, Crème Brûlée, Belgian Slice). The 3 food cards use **square crops** (`<dish>-sq-cafe-oneten.webp`, 900×900) so wide platter shots aren't cropped awkwardly; the gallery keeps the full versions.
 
 ### Change the feedback questions
 
@@ -295,8 +299,8 @@ Follow [`_data/feedback/README.md`](_data/feedback/README.md). In short: edit th
 
 | What | Where |
 |---|---|
-| Wi-Fi name and password (currently demo `CafeOneTen_Guest` / `oneten@2025`) | `table/index.html`, the `#wifi-sheet` dialog: both the visible `<p class="cf-value">` **and** the `data-copy="..."` attribute on each Copy button |
-| Google review link | `table/index.html`, review row (about L119) **and** the bottom-bar review link (about L230) |
+| Wi-Fi name and password (currently `OneTen First Floor` / `thankyou110`) | `table/index.html`, the `#wifi-sheet` dialog: both the visible `<p class="cf-value">` **and** the `data-copy="..."` attribute on each Copy button |
+| Google review link (now the official `https://g.page/r/CSrKRDuavDqUEAE/review`) | `table/index.html`, review row (about L144) **and** the bottom-bar review link (about L255) |
 | Maps link (Directions) | `https://maps.app.goo.gl/hsdGhktTJDioT9mF8` in the `/table/` bottom bar, plus the home/visit/nav pages (11 occurrences across the site; use a find-and-replace) |
 | Instagram | `https://www.instagram.com/cafe.oneten/` (17 occurrences across public pages, `/table/` and JSON-LD `sameAs`; the real handle is `cafe.oneten`) |
 | Booking links | Dineout (Swiggy), Zomato, EazyDiner: see [section 8](#8-links-and-accounts); they repeat on most pages |
@@ -310,10 +314,13 @@ Follow [`_data/feedback/README.md`](_data/feedback/README.md). In short: edit th
 
 ### Add a gallery photo
 
-1. Add the WebP to `img/dishes/` (food/desserts) or `img/interior/` (space); keep the master in `src-assets/`.
-2. In `gallery/index.html` copy a `<figure class="gallery-item" data-cat="food|desserts|space">` block (about L98-155): set `href` (full image) and `data-caption` on the `<a>`, `src`, `alt`, `width`, `height` and `aspect-ratio` on the `<img>`, and the `<figcaption>`. `data-cat` must match a filter button's `data-filter`.
-3. Add the image to `sitemap-images.xml` under `/gallery/` (and to JSON-LD in that page if images are listed there).
-4. Bump `gallery.js?v=` / `style.css?v=` if you changed them. `js/gallery.js` needs no change.
+The gallery (53 photos as of Dec 2026) pulls from `img/gallery/` (its own shoot), plus some `img/dishes/` and `img/interior/` shots. The lightbox loads the full image from the `<a href>` while the grid shows the `<img src>` — same file today, so the grid downloads the full image (see the thumbnail idea in [open items](#10-open-items--owner-to-dos)).
+
+1. Add the WebP to `img/gallery/` (or `img/dishes/` for a dish, `img/interior/` for space); keep the master in `src-assets/` or the client Drive folder.
+2. **EXIF caveat:** `sips -Z` **silently drops some phones' EXIF rotation** (it bit `img/gallery/lamp-lit-tables` — a sideways photo). Convert with orientation baked in — `python3 -c "from PIL import Image,ImageOps; ImageOps.exif_transpose(Image.open('in.jpg')).save('out.webp','WEBP',quality=82,method=6)"` — or verify every converted image looks upright. The repo's Dec-2026 conversions used `sips -Z 1600 … && cwebp -q 82 -m 6`.
+3. In `gallery/index.html` copy a `<figure class="gallery-item" data-cat="food|desserts|space">` block: set `href` (full image, with `?v=`) and `data-caption` on the `<a>`, `src`, `alt`, `width`, `height` and `aspect-ratio` on the `<img>`, and the `<figcaption>`. `data-cat` must match a filter button's `data-filter`.
+4. Add the image to `sitemap-images.xml` under `/gallery/` (its gallery block mirrors the page).
+5. Bump `gallery.js?v=` / `style.css?v=` only if you changed them. `js/gallery.js` needs no change.
 
 ### Add a new page
 
@@ -368,7 +375,7 @@ The QR encodes `https://cafeoneten.com/table/`. Files: `src-assets/qr/oneten-tab
 | Live site | https://cafeoneten.com |
 | GitHub repo | https://github.com/mahesh9403/Cafe-110-v2 |
 | Google Maps | https://maps.app.goo.gl/hsdGhktTJDioT9mF8 |
-| Google review (as used in `table/index.html`; interim) | https://www.google.com/search?q=Cafe+OneTen#lrd=0x3bcb9322fdd55c69:0x943abc9a3b44ca2a,3 |
+| Google review (official, on `table/index.html`) | https://g.page/r/CSrKRDuavDqUEAE/review |
 | Instagram | https://www.instagram.com/cafe.oneten/ |
 | Dineout (Swiggy) | https://www.swiggy.com/restaurants/oneten-nallagandla-beeramguda-hyderabad-1320827/dineout |
 | Zomato | https://www.zomato.com/hyderabad/oneten-nallagandla (also `/menu`, `/book`) |
@@ -401,16 +408,17 @@ The Google Form and its response Sheet **belong to the site maintainer's Google 
 
 | Asset | Value | Where used |
 |---|---|---|
-| `css/style.css` | `?v=2611c` | 15 refs, all public pages |
+| `css/style.css` | `?v=2612a` | 15 refs, all public pages (bumped for the lightbox cursor fix) |
 | `js/main.js`, `js/gallery.js` | `?v=2611` | public pages |
 | `css/table.css` | `?v=2611j` | 4 refs, `/table/*` |
 | `css/games.css` | `?v=2611e` | 2 game pages |
-| `js/table.js` | `?v=2611i` | `/table/`, `/table/feedback/` |
-| Menu/dish/hero images | `?v=2611` | `MENUS` in `main.js` (37 refs), page previews, `RECOMMENDATIONS`, menu hero |
+| `js/table.js` | `?v=2612b` | `/table/`, `/table/feedback/` |
+| Menu/dish/hero images | `?v=2611` | `MENUS` in `main.js` (37 refs), page previews, menu hero |
+| `RECOMMENDATIONS` + gallery images | `?v=2612` | `js/table.js` recs, `img/gallery/*` and `img/dishes/*` on `/gallery/` (lamp-lit-tables is `?v=2612b` — re-rotated) |
 
 Convention: `YYMM` plus a letter that increments per change (`2611c` -> `2611d`). When you change a file, change the string in **every** page that references it (`grep -rn "style.css?v=" --include=index.html .`).
 
-**Deploy.** Hosting is Hostinger (Apache). The current deploy method is not recorded in the repo: **check the current deploy method** with the owner or the Hostinger account (manual upload, Git integration, or the Hostinger CLI) before assuming one. No CI is configured. Do not upload gitignored items (`*.pdf`, `Google Search Console/`, `.playwright-cli/`); `_data/` may be uploaded because `.htaccess` blocks it, but excluding it is safer.
+**Deploy.** Hosting is Hostinger (Apache). **Deploy = push to GitHub `main`:** the repo is connected to Hostinger, which auto-pulls on push, so a push to `main` updates the live site — no manual upload. No other CI. Gitignored items (`*.pdf`, `Google Search Console/`, `.playwright-cli/`) are not in the repo so they never deploy; `_data/` is committed but `.htaccess` blocks it from the web. The client's source photos live outside the repo in `../Mahesh/` (not committed).
 
 **Git.** Remote `https://github.com/mahesh9403/Cafe-110-v2`, branch `main`. Commit pages, assets and `_data/`; PDFs and exports are gitignored.
 
@@ -420,10 +428,11 @@ Convention: `YYMM` plus a letter that increments per change (`2611c` -> `2611d`)
 
 From `../tasks/todo.md` and `plan.md`:
 
-- [ ] **Real recommendations + drink photos.** Current demo picks: food (Peri Peri Paneer Rice Bowl, French Toast, Assorted Bread Basket), drinks (Date Night, Pistachio Latte, Mont Blanc, Biscoff Velvet, no photos yet), desserts (Belgian Slice, Deconstructed Tiramisu, Crème Brûlée). Owner confirms; update `RECOMMENDATIONS`.
-- [ ] **Real Wi-Fi name and password.** Demo values `CafeOneTen_Guest` / `oneten@2025` are in `table/index.html`.
-- [ ] **Official `g.page/r/...` review link.** The current link is a Google search "write a review" URL; swap in the owner's official short link in both places.
-- [ ] **Real gallery photos.** The 10 current photos are the available dish and interior shots; the page still carries a "More photos coming soon" demo note. Three dishes are excluded because they left the menu (fruit cake, pavlova, chocolate strawberries).
+- [x] **Real recommendations + drink photos.** Done Dec 2026 from the client shoot (see "Change the recommendations"). Remaining: **Root Beer Float drink photo** — the 5th drink is omitted until its photo arrives.
+- [x] **Real Wi-Fi name and password.** Now `OneTen First Floor` / `thankyou110` in `table/index.html`.
+- [x] **Official `g.page/r/...` review link.** Now `https://g.page/r/CSrKRDuavDqUEAE/review` in both places.
+- [x] **Real gallery photos.** Done Dec 2026 — 53 photos from the client shoot in `img/gallery/` (+ some `img/dishes/`, `img/interior/`). "Coming soon" note removed. Owner may still prune the set.
+- [ ] **Gallery grid serves full-size images (page ~6 MB fully scrolled, still < 9 MB).** Optional optimization deferred (owner decided it's fine): 600px thumbnails for the grid would cut it to ~1 MB with no quality loss, since the lightbox loads the full image from the `<a href>`.
 - [ ] **Evergreen menu hero badge.** The poster reads "November Edition"; replace with wording that does not expire.
 - [ ] **Menu questions for the cafe:** p17 vs p20 avocado-toast add-on (p17 "Sunny side up" vs p20 "Mushrooms or Sunny side up"; text menu follows p17); nut icons on Pandan Kaya Toast, Mushroom Toast, Bread Basket, Harvest Pumpkin Soup, Mediterranean Greek (and Thick Toast, tagged from its description); Okra Chips peanut mention dropped.
 - [ ] **Google Form header image** (cosmetic, on the form itself).
@@ -437,6 +446,7 @@ From `../tasks/todo.md` and `plan.md`:
 
 | Date | Change |
 |---|---|
+| 2 Dec 2026 | Real content from the client Drive shoot: `RECOMMENDATIONS` (5 food / 4 drinks / 5 desserts, 3 food cards use square crops), real Wi-Fi + official `g.page` review link on `/table/`, and a 53-photo `/gallery/` from `img/gallery/` (+ dishes/interior). Fixes: lightbox cursor over the modal `<dialog>` (`style.css`), lamp-lit-tables EXIF rotation (`sips -Z` had dropped it), `sitemap-images.xml` regenerated to match. Cache busters `style.css` `2612a`, `table.js` `2612b`, new images `?v=2612`. |
 | 24 Nov 2026 | `9fbaec7`: November menu (22 menu-page WebPs, `MENUS`, text menu and JSON-LD from `menu-data.json`), November poster hero, AI price list (`prices.json`, `llms-full.txt`), `/table/` QR section (recommendations, Wi-Fi, review, Sudoku, Tic-Tac-Toe), `/gallery/` page, QR assets. |
 | 24 Nov 2026 | Feedback wired to a Google Form (`FEEDBACK` config in `js/table.js`, `_data/feedback/README.md`) and `table.css`/page tweaks. **Uncommitted at the time of writing**: `css/table.css`, `js/table.js`, the `/table/` pages and `_data/feedback/`. This `CODEBASE.md` was added the same day. |
 | 25 Jul 2026 | `a1198d4` source masters moved to `src-assets/`, GSC exports gitignored; `91da1fa` menu refresh from the July PDF, Desserts tab added. |

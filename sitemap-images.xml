@@ -20,54 +20,269 @@
   <url>
     <loc>https://cafeoneten.com/gallery/</loc>
     <image:image>
+      <image:loc>https://cafeoneten.com/img/interior/rooftop-glass-terrace-cafe-oneten.webp</image:loc>
+      <image:caption>The glass-roofed rooftop terrace at Cafe OneTen, surrounded by plants</image:caption>
+      <image:title>Rooftop Glass Terrace</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/interior/interior-warm-ambient-cafe-oneten.webp</image:loc>
+      <image:caption>A warm, ambient dining interior with pendant lamps at Cafe OneTen</image:caption>
+      <image:title>Warm, Ambient Interiors</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/interior/interior-spacious-dining-cafe-oneten.webp</image:loc>
+      <image:caption>The spacious indoor dining floor at Cafe OneTen</image:caption>
+      <image:title>Spacious Indoor Dining</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/interior/morning-exterior-cafe-oneten.webp</image:loc>
+      <image:caption>The exterior and entrance of Cafe OneTen on a morning in Nallagandla</image:caption>
+      <image:title>Morning at the Entrance</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/staircase-glow-cafe-oneten.webp</image:loc>
+      <image:caption>A staircase lit by warm brass wall lights with a potted palm at Cafe OneTen</image:caption>
+      <image:title>Staircase Glow</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/glass-roof-dining-cafe-oneten.webp</image:loc>
+      <image:caption>Dining tables and cream chairs under a glass conservatory roof with hanging lamps at Cafe OneTen</image:caption>
+      <image:title>Glass Roof Dining</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/conservatory-seating-cafe-oneten.webp</image:loc>
+      <image:caption>A dining area with a glass roof and large windows facing trees at Cafe OneTen</image:caption>
+      <image:title>Conservatory Seating</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/glass-roof-lounge-cafe-oneten.webp</image:loc>
+      <image:caption>A bright glass-roofed dining area with booths, plants and a flower-shaped lamp at Cafe OneTen</image:caption>
+      <image:title>Glass Roof Lounge</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/arched-door-corner-cafe-oneten.webp</image:loc>
+      <image:caption>A cosy dining corner with a corner sofa, arched door, plants and bookshelf at Cafe OneTen</image:caption>
+      <image:title>Arched Door Corner</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/window-corner-table-cafe-oneten.webp</image:loc>
+      <image:caption>A marble-top table by wooden blinds with a tall indoor plant at Cafe OneTen</image:caption>
+      <image:title>Window Corner Table</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/arched-entrance-cafe-oneten.webp</image:loc>
+      <image:caption>A wooden arched passage leading to a stairwell with a tall palm at Cafe OneTen</image:caption>
+      <image:title>Arched Entrance</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/cafe-entrance-cafe-oneten.webp</image:loc>
+      <image:caption>The glowing OneTen entrance with steps, potted plants and specials chalkboards at Cafe OneTen</image:caption>
+      <image:title>Cafe Entrance</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/cafe-exterior-cafe-oneten.webp</image:loc>
+      <image:caption>The daytime front of Cafe OneTen with potted plants and a rooftop glass dining level</image:caption>
+      <image:title>Cafe Exterior</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/lamp-lit-tables-cafe-oneten.webp</image:loc>
+      <image:caption>A flower-shaped lamp glowing over marble tables beneath the glass-roof ceiling at Cafe OneTen</image:caption>
+      <image:title>Lamp-Lit Tables</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/flower-lamp-glow-cafe-oneten.webp</image:loc>
+      <image:caption>A petal-shaped lamp glowing beside palms and a bird of paradise plant at Cafe OneTen</image:caption>
+      <image:title>Flower Lamp Glow</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/evening-ambience-cafe-oneten.webp</image:loc>
+      <image:caption>Two flower-shaped lamps lighting marble tables, chairs and plants at Cafe OneTen</image:caption>
+      <image:title>Evening Ambience</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/oneten-signboard-cafe-oneten.webp</image:loc>
+      <image:caption>The illuminated round OneTen sign among green plants at night at Cafe OneTen</image:caption>
+      <image:title>OneTen Signboard</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/avocado-egg-waffle-cafe-oneten.webp</image:loc>
+      <image:caption>A waffle topped with chunky avocado salsa and fluffy scrambled eggs at Cafe OneTen</image:caption>
+      <image:title>Avocado Egg Waffle</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/butter-croissant-cafe-oneten.webp</image:loc>
+      <image:caption>A golden butter croissant on a white plate at Cafe OneTen</image:caption>
+      <image:title>Butter Croissant</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/egg-wrap-fries-cafe-oneten.webp</image:loc>
+      <image:caption>A grilled egg wrap served with fries, dip and lettuce at Cafe OneTen</image:caption>
+      <image:title>Egg Wrap &amp; Fries</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/omelette-and-toast-cafe-oneten.webp</image:loc>
+      <image:caption>An omelette with toast, sauteed vegetables and a dip on a plate at Cafe OneTen</image:caption>
+      <image:title>Omelette &amp; Toast</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/hummus-and-broccoli-cafe-oneten.webp</image:loc>
+      <image:caption>Hummus with falafel, charred broccoli, grilled pita and vegetable sticks at Cafe OneTen</image:caption>
+      <image:title>Hummus &amp; Broccoli</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/iced-spiced-latte-cafe-oneten.webp</image:loc>
+      <image:caption>An iced coffee dusted with cinnamon in a tall glass at Cafe OneTen</image:caption>
+      <image:title>Iced Spiced Latte</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/loaded-fries-cafe-oneten.webp</image:loc>
+      <image:caption>A bowl of fries topped with salsa, chopped vegetables and sour cream at Cafe OneTen</image:caption>
+      <image:title>Loaded Fries</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/strawberry-cloud-matcha-cafe-oneten.webp</image:loc>
+      <image:caption>A layered matcha drink with strawberry cream in a glass at Cafe OneTen</image:caption>
+      <image:title>Strawberry Cloud Matcha</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/apple-cinnamon-slice-cafe-oneten.webp</image:loc>
+      <image:caption>A piped cream slice with green accents on a green-rimmed plate at Cafe OneTen</image:caption>
+      <image:title>Apple Cinnamon Slice</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/banana-cream-slice-cafe-oneten.webp</image:loc>
+      <image:caption>A cake slice topped with piped cream and yellow accents at Cafe OneTen</image:caption>
+      <image:title>Banana Cream Slice</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/biscoff-milk-cake-cafe-oneten.webp</image:loc>
+      <image:caption>A milk cake topped with meringue kisses and a Biscoff biscuit in caramel milk at Cafe OneTen</image:caption>
+      <image:title>Biscoff Milk Cake</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/banana-thick-toast-cafe-oneten.webp</image:loc>
+      <image:caption>Thick toast with caramelised banana, cream and mint on a blue plate at Cafe OneTen</image:caption>
+      <image:title>Banana Thick Toast</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/fruity-french-toast-cafe-oneten.webp</image:loc>
+      <image:caption>French toast with chocolate drizzle, cream and fresh fruit on a blue plate at Cafe OneTen</image:caption>
+      <image:title>Fruity French Toast</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/blossom-celebration-cake-cafe-oneten.webp</image:loc>
+      <image:caption>A tall cream cake decorated with pink buttercream flowers and sugar petals at Cafe OneTen</image:caption>
+      <image:title>Blossom Celebration Cake</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/purple-rose-cake-cafe-oneten.webp</image:loc>
+      <image:caption>A white and lilac cake topped with sugar roses and gold leaf at Cafe OneTen</image:caption>
+      <image:title>Purple Rose Cake</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/anniversary-cake-cafe-oneten.webp</image:loc>
+      <image:caption>A two-tier anniversary cake with a heart topper at Cafe OneTen</image:caption>
+      <image:title>Anniversary Cake</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/ribbon-heart-cake-cafe-oneten.webp</image:loc>
+      <image:caption>A cream cake decorated with red hearts and ribbons at Cafe OneTen</image:caption>
+      <image:title>Ribbon Heart Cake</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/mango-ice-cream-cafe-oneten.webp</image:loc>
+      <image:caption>Mango ice cream with mango cubes and caramel sauce in a glass at Cafe OneTen</image:caption>
+      <image:title>Mango Ice Cream</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/mango-sticky-rice-cafe-oneten.webp</image:loc>
+      <image:caption>Sticky rice with a mango rose in coconut cream on a white plate at Cafe OneTen</image:caption>
+      <image:title>Mango Sticky Rice</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/gallery/chocolate-strawberries-cafe-oneten.webp</image:loc>
+      <image:caption>Chocolate-coated strawberries in a glass at Cafe OneTen</image:caption>
+      <image:title>Chocolate Strawberries</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/truffle-mushroom-burger-cafe-oneten.webp</image:loc>
+      <image:caption>A truffle mushroom burger with fries at Cafe OneTen</image:caption>
+      <image:title>Truffle Mushroom Burger</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/artichoke-spinach-pizza-cafe-oneten.webp</image:loc>
+      <image:caption>An artichoke and spinach pizza at Cafe OneTen</image:caption>
+      <image:title>Artichoke &amp; Spinach Pizza</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/aglio-e-olio-cafe-oneten.webp</image:loc>
+      <image:caption>Aglio e olio spaghetti tossed with garlic and chilli at Cafe OneTen</image:caption>
+      <image:title>Aglio e Olio Spaghetti</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/cajun-paneer-rice-bowl-cafe-oneten.webp</image:loc>
+      <image:caption>A Cajun paneer rice bowl at Cafe OneTen</image:caption>
+      <image:title>Cajun Paneer Rice Bowl</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/paneer-steak-mash-cafe-oneten.webp</image:loc>
+      <image:caption>Paneer steak with mashed potato at Cafe OneTen</image:caption>
+      <image:title>Paneer Steak &amp; Mash</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/mont-blanc-cafe-oneten.webp</image:loc>
+      <image:caption>A Mont Blanc signature drink at Cafe OneTen</image:caption>
+      <image:title>Mont Blanc</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/earl-grey-cloud-matcha-cafe-oneten.webp</image:loc>
+      <image:caption>An Earl Grey cloud matcha drink at Cafe OneTen</image:caption>
+      <image:title>Earl Grey Cloud Matcha</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/pistachio-latte-cafe-oneten.webp</image:loc>
+      <image:caption>A pistachio latte at Cafe OneTen</image:caption>
+      <image:title>Pistachio Latte</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/100-plus-cafe-oneten.webp</image:loc>
+      <image:caption>A 100 Plus signature drink at Cafe OneTen</image:caption>
+      <image:title>100 Plus</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/pistachio-raspberry-cafe-oneten.webp</image:loc>
+      <image:caption>A pistachio and raspberry slice at Cafe OneTen</image:caption>
+      <image:title>Pistachio Raspberry</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/medovik-cafe-oneten.webp</image:loc>
+      <image:caption>A Medovik honey layer cake slice at Cafe OneTen</image:caption>
+      <image:title>Medovik</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/lamington-cafe-oneten.webp</image:loc>
+      <image:caption>A lamington sponge cake at Cafe OneTen</image:caption>
+      <image:title>Lamington</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/creme-brulee-cafe-oneten.webp</image:loc>
+      <image:caption>A crème brûlée with a caramelised top at Cafe OneTen</image:caption>
+      <image:title>Crème Brûlée</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://cafeoneten.com/img/dishes/belgian-slice-cafe-oneten.webp</image:loc>
+      <image:caption>A Belgian chocolate slice at Cafe OneTen</image:caption>
+      <image:title>Belgian Slice</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://cafeoneten.com/img/dishes/assorted-bread-basket-cafe-oneten.webp</image:loc>
       <image:caption>A basket of freshly baked assorted breads at Cafe OneTen</image:caption>
       <image:title>Assorted Bread Basket</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://cafeoneten.com/img/dishes/belgian-slice-cafe-oneten.webp</image:loc>
-      <image:caption>A slice of Belgian chocolate dessert on a plate at Cafe OneTen</image:caption>
-      <image:title>Belgian Slice</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cafeoneten.com/img/dishes/peri-peri-paneer-rice-bowl-cafe-oneten.webp</image:loc>
-      <image:caption>A peri peri paneer rice bowl at Cafe OneTen</image:caption>
-      <image:title>Peri Peri Paneer Rice Bowl</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cafeoneten.com/img/interior/rooftop-glass-terrace-cafe-oneten.webp</image:loc>
-      <image:caption>The glass-roofed rooftop terrace at Cafe OneTen, surrounded by plants</image:caption>
-      <image:title>Rooftop glass terrace</image:title>
-    </image:image>
-    <image:image>
       <image:loc>https://cafeoneten.com/img/dishes/deconstructed-tiramisu-cafe-oneten.webp</image:loc>
       <image:caption>A plated deconstructed tiramisu at Cafe OneTen</image:caption>
       <image:title>Deconstructed Tiramisu</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cafeoneten.com/img/dishes/french-toast-cafe-oneten.webp</image:loc>
-      <image:caption>French toast served at Cafe OneTen</image:caption>
-      <image:title>French Toast</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cafeoneten.com/img/interior/interior-warm-ambient-cafe-oneten.webp</image:loc>
-      <image:caption>Warm ambient dining interior with pendant lamps at Cafe OneTen</image:caption>
-      <image:title>Warm, ambient interiors</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cafeoneten.com/img/dishes/paneer-spinach-pizza-cafe-oneten.webp</image:loc>
-      <image:caption>A freshly baked pizza at Cafe OneTen</image:caption>
-      <image:title>Pizza</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cafeoneten.com/img/interior/interior-spacious-dining-cafe-oneten.webp</image:loc>
-      <image:caption>The spacious indoor dining floor at Cafe OneTen</image:caption>
-      <image:title>Spacious indoor dining</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://cafeoneten.com/img/interior/morning-exterior-cafe-oneten.webp</image:loc>
-      <image:caption>The exterior and entrance of Cafe OneTen on a morning in Nallagandla</image:caption>
-      <image:title>Morning at the entrance</image:title>
     </image:image>
   </url>
   <url>
