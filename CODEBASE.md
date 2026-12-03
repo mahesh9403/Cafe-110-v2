@@ -245,7 +245,7 @@ All three families are **self-hosted woff2** in `/fonts/`; the live pages load n
 | `--font-script` | Dancing Script | `dancing-script-400/600/700.woff2` |
 
 - **How they load:** the 13 `@font-face` rules are at the top of `css/style.css` (L2-14, `font-display: swap`). Each public page preloads three files in `<head>` (`story/index.html`: `dancing-script-700`, `cormorant-garamond-400`, `jost-300`, all `as="font" type="font/woff2" crossorigin`).
-- **CSS is non-blocking:** `<link rel="preload" href="/css/style.css?v=2612a" as="style" onload="this.onload=null;this.rel='stylesheet'">` with a `<noscript>` fallback.
+- **CSS is non-blocking:** `<link rel="preload" href="/css/style.css?v=2612b" as="style" onload="this.onload=null;this.rel='stylesheet'">` with a `<noscript>` fallback.
 - **No Google Fonts.** All fonts are self-hosted woff2 in `/fonts/` (the CSP is `font-src 'self'`, so a Google Fonts link would be blocked). `404.html` used to link Google Fonts; that was removed on 24 Nov 2026 because it loads `style.css`, which already has the `@font-face` rules.
 - **Table pages:** they don't load `style.css`, so `css/table.css` starts with its own copy of the same 13 `@font-face` rules (added 24 Nov 2026). If you add or change a font file, update both `style.css` and `table.css`.
 
@@ -408,7 +408,7 @@ The Google Form and its response Sheet **belong to the site maintainer's Google 
 
 | Asset | Value | Where used |
 |---|---|---|
-| `css/style.css` | `?v=2612a` | 15 refs, all public pages (bumped for the lightbox cursor fix) |
+| `css/style.css` | `?v=2612b` | 15 refs, all public pages (bumped for the menu poster-hero mobile overlap fix) |
 | `js/main.js`, `js/gallery.js` | `?v=2611` | public pages |
 | `css/table.css` | `?v=2611j` | 4 refs, `/table/*` |
 | `css/games.css` | `?v=2611e` | 2 game pages |
@@ -446,6 +446,7 @@ From `../tasks/todo.md` and `plan.md`:
 
 | Date | Change |
 |---|---|
+| 3 Dec 2026 | Fix: on mobile (≤768px) the menu **poster hero** was clamped to one viewport (`.page-hero{height:100svh}` outranked `.page-hero--poster{height:auto}` by source order at equal specificity), so with `overflow:visible` the poster bottom and the "Book on Dineout" band spilled over `#menu-gallery`. Changed the poster selector to `.page-hero.page-hero--poster` (double class) so it wins at every breakpoint. Pre-existing since the poster hero (`9fbaec7`). Cache buster `style.css` → `2612b`. |
 | 2 Dec 2026 | Real content from the client Drive shoot: `RECOMMENDATIONS` (5 food / 4 drinks / 5 desserts, 3 food cards use square crops), real Wi-Fi + official `g.page` review link on `/table/`, and a 53-photo `/gallery/` from `img/gallery/` (+ dishes/interior). Fixes: lightbox cursor over the modal `<dialog>` (`style.css`), lamp-lit-tables EXIF rotation (`sips -Z` had dropped it), `sitemap-images.xml` regenerated to match. Cache busters `style.css` `2612a`, `table.js` `2612b`, new images `?v=2612`. |
 | 24 Nov 2026 | `9fbaec7`: November menu (22 menu-page WebPs, `MENUS`, text menu and JSON-LD from `menu-data.json`), November poster hero, AI price list (`prices.json`, `llms-full.txt`), `/table/` QR section (recommendations, Wi-Fi, review, Sudoku, Tic-Tac-Toe), `/gallery/` page, QR assets. |
 | 24 Nov 2026 | Feedback wired to a Google Form (`FEEDBACK` config in `js/table.js`, `_data/feedback/README.md`) and `table.css`/page tweaks. **Uncommitted at the time of writing**: `css/table.css`, `js/table.js`, the `/table/` pages and `_data/feedback/`. This `CODEBASE.md` was added the same day. |
