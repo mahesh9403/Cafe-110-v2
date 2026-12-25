@@ -23,7 +23,7 @@ Served as WebP in `img/dishes/`; shown on the home page Signature Dishes section
 
 ## Not stored here
 
-`OneTen Menu.pdf` (41 MB) is gitignored. Its master lives in Canva as
+`OneTen Menu*.pdf` files (41-48 MB) are gitignored. Its master lives in Canva as
 "OneTen Menu July" — re-export from there rather than committing it. The menu
 viewer images in `img/menu-pages/` were produced from it at 150 DPI:
 
@@ -32,11 +32,11 @@ pdftoppm -r 150 -f N -l N -png -singlefile 'OneTen Menu.pdf' out
 # then: PIL save as WEBP, quality=82, method=6  ->  1241x1755
 ```
 
-## Menu hero posters (November edition)
+## Menu hero posters (November edition, no longer served)
 
 | File | Detail |
 |---|---|
-| `OneTen Menu Refresh_ Warm Café Tabletop.png` | 1672x941 desktop poster. Served as `img/heroes/menu-hero-nov-desktop.webp` (`cwebp -q 82`). |
-| `Nallagandla Menu Refresh Poster.png` | 851x1847 mobile poster. Served as `img/heroes/menu-hero-nov-mobile.webp` (`cwebp -q 82`). |
+| `OneTen Menu Refresh_ Warm Café Tabletop.png` | 1672x941 desktop poster. Exported to `img/heroes/menu-hero-nov-desktop.webp` (`cwebp -q 82`). |
+| `Nallagandla Menu Refresh Poster.png` | 851x1847 mobile poster. Exported to `img/heroes/menu-hero-nov-mobile.webp` (`cwebp -q 82`). |
 
-The previous `menu-hero-desktop.webp` / `menu-hero-mobile.webp` are kept in `img/heroes/` for reverting.
+`/menu/` now uses the undated `menu-hero-desktop.webp` / `menu-hero-mobile.webp`; the November files are kept for reference.

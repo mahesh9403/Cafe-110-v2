@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "source": "OneTen Menu November.pdf (14 Nov 2026)",
+    "source": "OneTen Menu 2027.pdf (25 Dec 2026)",
     "tab_order": ["food", "drinks", "desserts"],
     "tags_used": ["egg", "nuts", "bestseller"],
     "notes": "Names are ASCII so they match byte-for-byte across HTML and JSON-LD (only & differs, which html-unescapes to &). No prices. Mushroom icon is NOT tagged (mushroom appears in dish names). Nuts tag follows the PDF nut icon OR an explicit nut in the description."
@@ -10,11 +10,11 @@
       "section": "Breakfast",
       "tab": "food",
       "subtitle": "Mon-Thu 8 AM - 5 PM, Fri-Sun 8 AM - 1 PM",
-      "note": "Some dishes need 15 minutes",
+      "note": "Some dishes need 20 minutes",
       "items": [
         { "name": "Pandan Kaya Toast", "desc": "House-made Malaysian kaya - coconut jam flavoured with fresh pandan leaves - on salted butter bread", "tags": ["egg", "nuts"] },
         { "name": "Breakfast Wrap", "desc": "Falafel with fluffy scrambled egg, spicy soft paneer or peri peri mushroom, and hummus in a warm flour tortilla", "tags": ["egg"] },
-        { "name": "Shakshouka", "desc": "Three eggs nestled and poached in a rich, spicy seasoned tomato sauce, served with fresh bread", "tags": ["egg", "bestseller"] },
+        { "name": "Shakshouka", "desc": "Three eggs nestled and poached in a rich, spicy seasoned tomato sauce, served with fresh bread", "tags": ["egg"] },
         { "name": "Thick Toast", "desc": "Our eggless alternative - butter-toasted milk bread with whipped cream and toasted nuts. Classic or cinnamon banana", "tags": ["nuts"] },
         { "name": "French Toast", "desc": "Buttery brioche soaked in a vanilla-cinnamon egg custard, grilled golden, with whipped cream cheese and maple syrup. Classic or Nutella", "tags": ["egg", "nuts"] },
         { "name": "Pancakes", "desc": "Light and fluffy, pan-grilled golden, with a whipped cream cheese dip and maple syrup. Classic or berries", "tags": ["egg"] },
@@ -65,11 +65,11 @@
         { "name": "Crispy Mushroom Chips", "desc": "Crisp golden mushroom chips", "tags": [] },
         { "name": "Loaded Nachos", "tags": [] },
         { "name": "Loaded Fries", "tags": [] },
-        { "name": "Spinach Artichoke & Chips", "desc": "Creamy spinach artichoke dip with chips - salted, peri peri or buldak", "tags": [] },
-        { "name": "Charred Corn & Chips", "desc": "Charred corn dip with chips - salted, peri peri or buldak", "tags": [] },
-        { "name": "Guac & Chips", "desc": "In-house guacamole with chips - salted, peri peri or buldak", "tags": [] },
+        { "name": "Spinach Artichoke & Chips", "desc": "Creamy spinach artichoke dip with chips", "tags": [] },
+        { "name": "Charred Corn & Chips", "desc": "Charred corn dip with chips", "tags": [] },
+        { "name": "Guac & Chips", "desc": "In-house guacamole with chips", "tags": [] },
         { "name": "Cajun Paneer Skewers", "desc": "Cajun-spiced paneer skewers", "tags": [] },
-        { "name": "Zucchini Zings", "desc": "Delicately breaded spiced zucchini, fried till crisp, with garlic aioli", "tags": ["bestseller"] },
+        { "name": "Zucchini Zings", "desc": "Delicately breaded spiced zucchini, fried till crisp, with garlic aioli", "tags": [] },
         { "name": "Mushroom Croquettes", "desc": "Caramelized mushrooms and melted cheese on a bed of spicy toscana gravy", "tags": [] },
         { "name": "Avocado Croquettes", "desc": "Zesty avocado hand-rolled and fried golden, with garlic aioli", "tags": [] }
       ]
@@ -96,14 +96,14 @@
     {
       "section": "Pizza",
       "tab": "food",
-      "subtitle": "Thin crust, puff or 00 Italian base",
+      "subtitle": "Sourdough thin crust, puff or 00 Italian base",
       "note": "Puff and 00 Italian bases need 20 minutes",
       "items": [
         { "name": "Classic Margherita", "desc": "Mozzarella, tomatoes and basil", "tags": [] },
         { "name": "Farm Fresh Vege", "desc": "Assorted veggies and fresh herbs", "tags": [] },
         { "name": "Roasted Paneer", "desc": "Roasted paneer and fresh veggies", "tags": [] },
         { "name": "Artichoke & Spinach", "desc": "Tender artichokes and fresh spinach", "tags": [] },
-        { "name": "Spiced Pineapple & Mushroom", "desc": "Spicy marinated pineapple and mushrooms", "tags": ["bestseller"] },
+        { "name": "Spiced Pineapple & Mushroom", "desc": "Spicy marinated pineapple and mushrooms", "tags": [] },
         { "name": "Mushroom Arugula", "desc": "Mushrooms, arugula and truffle oil", "tags": [] },
         { "name": "Four Cheese", "desc": "Mozzarella, feta, cheddar and parmesan", "tags": [] }
       ]
@@ -119,7 +119,7 @@
         { "name": "Baked Alfredo", "desc": "Velvety alfredo over al dente pasta and veggies, topped with a golden layer of baked cheese", "tags": [] },
         { "name": "Baked Mushroom", "desc": "Spiced rich alfredo mushrooms over al dente pasta, topped with a golden layer of baked cheese", "tags": [] },
         { "name": "Creamy Cajun", "desc": "Cajun-spiced mushrooms and broccoli tossed in a creamy sauce over al dente pasta", "tags": [] },
-        { "name": "Buldak Alfredo", "desc": "Velvety alfredo with spicy buldak over al dente pasta, with broccoli, mushrooms and cherry tomatoes", "tags": ["nuts", "bestseller"] }
+        { "name": "Buldak Alfredo", "desc": "Velvety alfredo with spicy buldak over al dente pasta, with broccoli, mushrooms and cherry tomatoes", "tags": ["nuts"] }
       ]
     },
     {
@@ -130,7 +130,7 @@
         { "name": "Avocado & Egg", "desc": "Wholesome egg fried rice topped with creamy avocado and finished with a sunny side up", "tags": ["egg"] },
         { "name": "Coconut Mushroom Crème", "desc": "Spicy rich coconut gravy with mushroom fried rice, topped with creamy mushrooms and coconut flakes", "tags": [] },
         { "name": "Peri Peri Paneer", "desc": "Fragrant brown rice with fresh grated coconut and spicy bean gravy, topped with veg stir fry and peri peri paneer", "tags": [] },
-        { "name": "Cajun Paneer", "desc": "Spinach brown rice and creamy cajun gravy topped with cajun paneer, with a side of cucumber yogurt", "tags": ["bestseller"] }
+        { "name": "Cajun Paneer", "desc": "Spinach brown rice and creamy cajun gravy topped with cajun paneer, with a side of cucumber yogurt", "tags": [] }
       ]
     },
     {
@@ -180,7 +180,8 @@
         { "name": "Salted Caramel", "desc": "Espresso, steamed milk and salted caramel", "tags": [] },
         { "name": "Dark & White Chocolate Mocha", "desc": "Espresso and steamed milk with dark or white chocolate", "tags": [] },
         { "name": "Biscoff", "desc": "Espresso, steamed milk and Biscoff", "tags": [] },
-        { "name": "Pistachio", "desc": "Espresso, steamed milk and pistachio", "tags": ["nuts"] }
+        { "name": "Pistachio", "desc": "Espresso, steamed milk and pistachio", "tags": ["nuts"] },
+        { "name": "Tiramisu", "desc": "Our tiramisu-flavoured latte, hot or cold", "tags": [] }
       ]
     },
     {
@@ -236,17 +237,19 @@
     {
       "section": "Matcha",
       "tab": "drinks",
+      "note": "Made with oat milk & vanilla",
       "items": [
         { "name": "Classic Matcha", "desc": "Ceremonial matcha with water or milk, hot or cold", "tags": [] },
         { "name": "Cold Foam Matcha", "desc": "Matcha under a silky cold foam", "tags": [] },
         { "name": "White Chocolate Matcha", "desc": "Matcha with white chocolate", "tags": [] },
         { "name": "Banana Cold Foam Matcha", "desc": "Matcha under a banana cold foam", "tags": [] },
-        { "name": "Earl Grey & Strawberry Cloud", "desc": "Matcha clouds in earl grey or strawberry", "tags": [] }
+        { "name": "Earl Grey, Coconut & Strawberry Cloud", "desc": "Matcha clouds in earl grey, coconut or strawberry", "tags": [] }
       ]
     },
     {
       "section": "Hot Chocolate",
       "tab": "drinks",
+      "subtitle": "Thin or thick",
       "items": [
         { "name": "Classic Hot Chocolate", "desc": "55% or 70% dark, hot and rich", "tags": [] },
         { "name": "Nutella Hot Chocolate", "desc": "Hot chocolate with Nutella", "tags": ["nuts"] },

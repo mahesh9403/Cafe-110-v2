@@ -34,8 +34,8 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/dancing-script-700.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/cormorant-garamond-400.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/fonts/jost-300.woff2" crossorigin />
-  <link rel="preload" as="image" media="(max-width: 767px)" href="/img/heroes/menu-hero-nov-mobile.webp?v=2611" fetchpriority="high" />
-  <link rel="preload" as="image" media="(min-width: 768px)" href="/img/heroes/menu-hero-nov-desktop.webp?v=2611" fetchpriority="high" />
+  <link rel="preload" as="image" media="(max-width: 767px)" href="/img/heroes/menu-hero-mobile.webp?v=2611" fetchpriority="high" />
+  <link rel="preload" as="image" media="(min-width: 768px)" href="/img/heroes/menu-hero-desktop.webp?v=2611" fetchpriority="high" />
   <link rel="preload" href="/css/style.css?v=2612b" as="style" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/css/style.css?v=2612b"></noscript>
   <!-- MENU:JSONLD:START -->
@@ -216,17 +216,17 @@
           {
             "@type": "MenuItem",
             "name": "Spinach Artichoke & Chips",
-            "description": "Creamy spinach artichoke dip with chips - salted, peri peri or buldak"
+            "description": "Creamy spinach artichoke dip with chips"
           },
           {
             "@type": "MenuItem",
             "name": "Charred Corn & Chips",
-            "description": "Charred corn dip with chips - salted, peri peri or buldak"
+            "description": "Charred corn dip with chips"
           },
           {
             "@type": "MenuItem",
             "name": "Guac & Chips",
-            "description": "In-house guacamole with chips - salted, peri peri or buldak"
+            "description": "In-house guacamole with chips"
           },
           {
             "@type": "MenuItem",
@@ -546,6 +546,11 @@
             "@type": "MenuItem",
             "name": "Pistachio",
             "description": "Espresso, steamed milk and pistachio"
+          },
+          {
+            "@type": "MenuItem",
+            "name": "Tiramisu",
+            "description": "Our tiramisu-flavoured latte, hot or cold"
           }
         ]
       },
@@ -700,8 +705,8 @@
           },
           {
             "@type": "MenuItem",
-            "name": "Earl Grey & Strawberry Cloud",
-            "description": "Matcha clouds in earl grey or strawberry"
+            "name": "Earl Grey, Coconut & Strawberry Cloud",
+            "description": "Matcha clouds in earl grey, coconut or strawberry"
           }
         ]
       },
@@ -972,12 +977,12 @@
 </div>
 
 <section class="page-hero page-hero--poster">
-  <h1 class="sr-only">Our menu, refreshed &mdash; November edition at Cafe OneTen</h1>
+  <h1 class="sr-only">Menu at Cafe OneTen, Nallagandla</h1>
   <picture>
-    <source media="(max-width: 768px)" srcset="/img/heroes/menu-hero-nov-mobile.webp?v=2611" type="image/webp" width="851" height="1847">
-    <source srcset="/img/heroes/menu-hero-nov-desktop.webp?v=2611" type="image/webp" width="1672" height="941">
-    <img src="/img/heroes/menu-hero-nov-desktop.webp?v=2611"
-         alt="Cafe OneTen menu poster: November Edition. Our menu, refreshed. A fresh chapter of flavour. Explore our refreshed menu, from seasonal favourites to handcrafted plates and thoughtfully made drinks. Great coffee and matcha, handcrafted desserts, made in-house. Nallagandla, Hyderabad."
+    <source media="(max-width: 768px)" srcset="/img/heroes/menu-hero-mobile.webp?v=2611" type="image/webp" width="852" height="1846">
+    <source srcset="/img/heroes/menu-hero-desktop.webp?v=2611" type="image/webp" width="1672" height="941">
+    <img src="/img/heroes/menu-hero-desktop.webp?v=2611"
+         alt="Cafe OneTen menu poster: Menu. Rooted in warmth. Crafted with care. Explore a menu that celebrates mindful ingredients, artisanal techniques and the joy of simple and clean food. Great coffee and matcha, handcrafted desserts, made in-house. Nallagandla, Hyderabad."
          width="1672" height="941"
          fetchpriority="high"
          decoding="sync" />
@@ -998,7 +1003,7 @@
     </div>
     <div class="menu-cat-cards reveal" style="transition-delay:.1s">
       <div class="menu-cat-card" data-menu="food" role="button" tabindex="0" aria-label="Browse Food Menu">
-        <img src="/img/menu-pages/food-2.webp?v=2611"
+        <img src="/img/menu-pages/food-2.webp?v=2612"
              alt="Cafe OneTen Food Menu preview — breakfast dishes"
              width="800" height="460"
              loading="lazy"
@@ -1011,7 +1016,7 @@
         </div>
       </div>
       <div class="menu-cat-card" data-menu="bev" role="button" tabindex="0" aria-label="Browse Beverage Menu">
-        <img src="/img/menu-pages/bev-2.webp?v=2611"
+        <img src="/img/menu-pages/bev-2.webp?v=2612"
              alt="Cafe OneTen Beverage Menu preview — coffee, teas and cold drinks"
              width="800" height="460"
              loading="lazy"
@@ -1024,7 +1029,7 @@
         </div>
       </div>
       <div class="menu-cat-card" data-menu="dessert" role="button" tabindex="0" aria-label="Browse Dessert Menu">
-        <img src="/img/menu-pages/dessert-3.webp?v=2611"
+        <img src="/img/menu-pages/dessert-3.webp?v=2612"
              alt="Cafe OneTen Dessert Menu preview — plated desserts"
              width="800" height="460"
              loading="lazy"
@@ -1050,7 +1055,7 @@
     <!-- MENU:TEXT:START -->
     <!-- Breakfast -->
     <div class="menu-category-block reveal" style="transition-delay:.1s">
-      <div class="menu-category-title">Breakfast<span class="menu-category-sub">Mon-Thu 8 AM - 5 PM, Fri-Sun 8 AM - 1 PM &middot; Some dishes need 15 minutes</span></div>
+      <div class="menu-category-title">Breakfast<span class="menu-category-sub">Mon-Thu 8 AM - 5 PM, Fri-Sun 8 AM - 1 PM &middot; Some dishes need 20 minutes</span></div>
       <div class="menu-dish-row">
         <div class="menu-dish-info">
           <div class="menu-dish-name">Pandan Kaya Toast</div>
@@ -1069,7 +1074,7 @@
         <div class="menu-dish-info">
           <div class="menu-dish-name">Shakshouka</div>
           <div class="menu-dish-desc">Three eggs nestled and poached in a rich, spicy seasoned tomato sauce, served with fresh bread</div>
-          <div class="menu-dish-tags"><span class="menu-tag bestseller">Bestseller</span><span class="menu-tag egg">Contains egg</span></div>
+          <div class="menu-dish-tags"><span class="menu-tag egg">Contains egg</span></div>
         </div>
       </div>
       <div class="menu-dish-row">
@@ -1253,19 +1258,19 @@
       <div class="menu-dish-row">
         <div class="menu-dish-info">
           <div class="menu-dish-name">Spinach Artichoke &amp; Chips</div>
-          <div class="menu-dish-desc">Creamy spinach artichoke dip with chips - salted, peri peri or buldak</div>
+          <div class="menu-dish-desc">Creamy spinach artichoke dip with chips</div>
         </div>
       </div>
       <div class="menu-dish-row">
         <div class="menu-dish-info">
           <div class="menu-dish-name">Charred Corn &amp; Chips</div>
-          <div class="menu-dish-desc">Charred corn dip with chips - salted, peri peri or buldak</div>
+          <div class="menu-dish-desc">Charred corn dip with chips</div>
         </div>
       </div>
       <div class="menu-dish-row">
         <div class="menu-dish-info">
           <div class="menu-dish-name">Guac &amp; Chips</div>
-          <div class="menu-dish-desc">In-house guacamole with chips - salted, peri peri or buldak</div>
+          <div class="menu-dish-desc">In-house guacamole with chips</div>
         </div>
       </div>
       <div class="menu-dish-row">
@@ -1278,7 +1283,6 @@
         <div class="menu-dish-info">
           <div class="menu-dish-name">Zucchini Zings</div>
           <div class="menu-dish-desc">Delicately breaded spiced zucchini, fried till crisp, with garlic aioli</div>
-          <div class="menu-dish-tags"><span class="menu-tag bestseller">Bestseller</span></div>
         </div>
       </div>
       <div class="menu-dish-row">
@@ -1346,7 +1350,7 @@
 
     <!-- Pizza -->
     <div class="menu-category-block reveal" style="transition-delay:.45s">
-      <div class="menu-category-title">Pizza<span class="menu-category-sub">Thin crust, puff or 00 Italian base &middot; Puff and 00 Italian bases need 20 minutes</span></div>
+      <div class="menu-category-title">Pizza<span class="menu-category-sub">Sourdough thin crust, puff or 00 Italian base &middot; Puff and 00 Italian bases need 20 minutes</span></div>
       <div class="menu-dish-row">
         <div class="menu-dish-info">
           <div class="menu-dish-name">Classic Margherita</div>
@@ -1375,7 +1379,6 @@
         <div class="menu-dish-info">
           <div class="menu-dish-name">Spiced Pineapple &amp; Mushroom</div>
           <div class="menu-dish-desc">Spicy marinated pineapple and mushrooms</div>
-          <div class="menu-dish-tags"><span class="menu-tag bestseller">Bestseller</span></div>
         </div>
       </div>
       <div class="menu-dish-row">
@@ -1436,7 +1439,7 @@
         <div class="menu-dish-info">
           <div class="menu-dish-name">Buldak Alfredo</div>
           <div class="menu-dish-desc">Velvety alfredo with spicy buldak over al dente pasta, with broccoli, mushrooms and cherry tomatoes</div>
-          <div class="menu-dish-tags"><span class="menu-tag bestseller">Bestseller</span><span class="menu-tag nuts">Contains nuts</span></div>
+          <div class="menu-dish-tags"><span class="menu-tag nuts">Contains nuts</span></div>
         </div>
       </div>
     </div>
@@ -1467,7 +1470,6 @@
         <div class="menu-dish-info">
           <div class="menu-dish-name">Cajun Paneer</div>
           <div class="menu-dish-desc">Spinach brown rice and creamy cajun gravy topped with cajun paneer, with a side of cucumber yogurt</div>
-          <div class="menu-dish-tags"><span class="menu-tag bestseller">Bestseller</span></div>
         </div>
       </div>
     </div>
@@ -1643,6 +1645,12 @@
           <div class="menu-dish-tags"><span class="menu-tag nuts">Contains nuts</span></div>
         </div>
       </div>
+      <div class="menu-dish-row">
+        <div class="menu-dish-info">
+          <div class="menu-dish-name">Tiramisu</div>
+          <div class="menu-dish-desc">Our tiramisu-flavoured latte, hot or cold</div>
+        </div>
+      </div>
     </div>
 
     <!-- Affogato -->
@@ -1788,7 +1796,7 @@
 
     <!-- Matcha -->
     <div class="menu-category-block reveal" style="transition-delay:.45s">
-      <div class="menu-category-title">Matcha</div>
+      <div class="menu-category-title">Matcha<span class="menu-category-sub">Made with oat milk &amp; vanilla</span></div>
       <div class="menu-dish-row">
         <div class="menu-dish-info">
           <div class="menu-dish-name">Classic Matcha</div>
@@ -1815,15 +1823,15 @@
       </div>
       <div class="menu-dish-row">
         <div class="menu-dish-info">
-          <div class="menu-dish-name">Earl Grey &amp; Strawberry Cloud</div>
-          <div class="menu-dish-desc">Matcha clouds in earl grey or strawberry</div>
+          <div class="menu-dish-name">Earl Grey, Coconut &amp; Strawberry Cloud</div>
+          <div class="menu-dish-desc">Matcha clouds in earl grey, coconut or strawberry</div>
         </div>
       </div>
     </div>
 
     <!-- Hot Chocolate -->
     <div class="menu-category-block reveal" style="transition-delay:.5s">
-      <div class="menu-category-title">Hot Chocolate</div>
+      <div class="menu-category-title">Hot Chocolate<span class="menu-category-sub">Thin or thick</span></div>
       <div class="menu-dish-row">
         <div class="menu-dish-info">
           <div class="menu-dish-name">Classic Hot Chocolate</div>
@@ -2213,6 +2221,6 @@
      class="smcta-wa" aria-label="WhatsApp Cafe OneTen">💬 WhatsApp</a>
 </div>
 
-<script src="/js/main.js?v=2611" defer></script>
+<script src="/js/main.js?v=2612" defer></script>
 </body>
 </html>

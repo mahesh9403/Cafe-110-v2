@@ -24,7 +24,8 @@ var RECOMMENDATIONS = {
     { name: 'Mont Blanc', img: '/img/dishes/mont-blanc-cafe-oneten.webp?v=2612', w: 720, h: 1280 },
     { name: 'Earl Grey Cloud Matcha', img: '/img/dishes/earl-grey-cloud-matcha-cafe-oneten.webp?v=2612', w: 720, h: 1280 },
     { name: 'Pistachio Latte', img: '/img/dishes/pistachio-latte-cafe-oneten.webp?v=2612', w: 720, h: 1280 },
-    { name: '100 Plus', img: '/img/dishes/100-plus-cafe-oneten.webp?v=2612', w: 720, h: 1280 }
+    { name: '100 Plus', img: '/img/dishes/100-plus-cafe-oneten.webp?v=2612', w: 720, h: 1280 },
+    { name: 'Root Beer Float', img: '/img/dishes/root-beer-float-cafe-oneten.webp?v=2612', w: 720, h: 1280 }
   ],
   desserts: [
     { name: 'Pistachio Raspberry', img: '/img/dishes/pistachio-raspberry-cafe-oneten.webp?v=2612', w: 720, h: 1280 },

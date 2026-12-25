@@ -17,7 +17,7 @@ Prices are **never** displayed on any HTML page. They live only in two places:
 To update prices:
 
 1. Edit `prices.json` (numbers, variants, add-ons, notes). Names must match `menu-data.json` where an item exists in both.
-2. Bump `as_of` (the date on the printed menu) and update `source` if needed. Also update the "Prices as of …" line in `build_llms_full.py` and the date in `/llms.txt` so they stay in sync.
+2. Bump `as_of` (the date on the printed menu) and update `source` if needed. The "Prices as of" line in `/llms-full.txt` is generated from `as_of`.
 3. From the project root run: `python3 -I _data/menu/build_llms_full.py`
    It regenerates `/llms-full.txt`. Safe to re-run (idempotent).
 

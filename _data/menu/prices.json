@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-11-14",
-  "source": "OneTen Menu November (printed menu)",
+  "as_of": "2026-12-25",
+  "source": "OneTen Menu 2027 (printed menu)",
   "currency": "INR",
   "_meta": {
-    "note": "AI-only price list. Transcribed from 'OneTen Menu November.pdf' (14 Nov 2026). Prices are never shown on any HTML page. Names match menu-data.json where an item exists there. Section-level 'addons'/'note' describe choices that apply to every item in the section (bread upgrades, pizza/pasta bases and extras).",
+    "note": "AI-only price list. Transcribed from 'OneTen Menu 2027.pdf' (25 Dec 2026). Prices are never shown on any HTML page. Names match menu-data.json where an item exists there. Section-level 'addons'/'note' describe choices that apply to every item in the section (bread upgrades, pizza/pasta bases and extras).",
     "sections_order": ["food", "drinks", "desserts"]
   },
   "sections": [
@@ -12,42 +12,42 @@
       "items": [
         { "name": "Pandan Kaya Toast", "price": 300 },
         { "name": "Breakfast Wrap", "variants": [
-          { "label": "Falafel / Egg", "price": 380 },
-          { "label": "Paneer", "price": 400 },
-          { "label": "Mushroom", "price": 440 }
+          { "label": "Falafel / Egg", "price": 350 },
+          { "label": "Paneer", "price": 390 },
+          { "label": "Mushroom", "price": 420 }
         ] },
-        { "name": "Shakshouka", "price": 450 },
+        { "name": "Shakshouka", "price": 420 },
         { "name": "Thick Toast", "variants": [
-          { "label": "Classic", "price": 450 },
-          { "label": "Cinnamon Banana", "price": 500 }
+          { "label": "Classic", "price": 410 },
+          { "label": "Cinnamon Banana", "price": 460 }
         ] },
         { "name": "French Toast", "variants": [
-          { "label": "Classic", "price": 400 },
+          { "label": "Classic", "price": 410 },
           { "label": "Nutella", "price": 450 }
         ] },
         { "name": "Pancakes", "variants": [
-          { "label": "Classic", "price": 430 },
-          { "label": "Berries", "price": 480 }
+          { "label": "Classic", "price": 390 },
+          { "label": "Berries", "price": 470 }
         ] },
         { "name": "Waffles", "variants": [
-          { "label": "Classic", "price": 430 },
-          { "label": "Avocado & Egg", "price": 480 },
-          { "label": "Berries", "price": 520 }
+          { "label": "Classic", "price": 390 },
+          { "label": "Avocado & Egg", "price": 450 },
+          { "label": "Berries", "price": 470 }
         ] }
       ]
     },
     {
       "section": "Fresh Bread",
       "items": [
-        { "name": "Egg & Toast", "price": 380 },
-        { "name": "Mushroom Toast", "price": 450, "addons": [
+        { "name": "Egg & Toast", "price": 360 },
+        { "name": "Mushroom Toast", "price": 410, "addons": [
           { "label": "Add choice of eggs", "price": 60 }
         ] },
-        { "name": "Avocado Toast", "price": 450, "addons": [
+        { "name": "Avocado Toast", "price": 410, "addons": [
           { "label": "Add sunny side up", "price": 60 }
         ] },
-        { "name": "Bread and Dip", "price": 400 },
-        { "name": "Assorted Bread Basket", "price": 590 }
+        { "name": "Bread and Dip", "price": 390 },
+        { "name": "Assorted Bread Basket", "price": 520 }
       ]
     },
     {
@@ -61,7 +61,7 @@
           { "label": "Half", "price": 250 }, { "label": "Full", "price": 350 }
         ] },
         { "name": "Spicy Toscana", "variants": [
-          { "label": "Half", "price": 260 }, { "label": "Full", "price": 360 }
+          { "label": "Half", "price": 240 }, { "label": "Full", "price": 340 }
         ] },
         { "name": "Mushroom Soup", "variants": [
           { "label": "Half", "price": 260 }, { "label": "Full", "price": 360 }
@@ -70,41 +70,38 @@
           { "label": "Half", "price": 260 }, { "label": "Full", "price": 360 }
         ] },
         { "name": "Tomato Bisque", "variants": [
-          { "label": "Half", "price": 260 }, { "label": "Full", "price": 360 }
+          { "label": "Half", "price": 200 }, { "label": "Full", "price": 300 }
         ] }
       ]
     },
     {
       "section": "Salad",
       "items": [
-        { "name": "Chickpea & Carrot", "price": 380 },
-        { "name": "Mediterranean Greek", "price": 400 }
+        { "name": "Chickpea & Carrot", "price": 330 },
+        { "name": "Mediterranean Greek", "price": 360 }
       ]
     },
     {
       "section": "Small Plates",
       "items": [
-        { "name": "Classic Fries", "variants": [
-          { "label": "Salted", "price": 330 },
-          { "label": "Peri Peri / Buldak", "price": 360 }
-        ] },
+        { "name": "Classic Fries", "price": 300, "note": "Salted, peri peri or buldak" },
         { "name": "Garlic Bread", "variants": [
           { "label": "Regular", "price": 260 },
           { "label": "Cheesy", "price": 300 }
         ] },
-        { "name": "Corn Ribs", "price": 380 },
-        { "name": "Kare Pan", "price": 380 },
-        { "name": "Okra Chips", "price": 380 },
-        { "name": "Crispy Mushroom Chips", "price": 400 },
-        { "name": "Loaded Nachos", "price": 400 },
-        { "name": "Loaded Fries", "price": 400 },
-        { "name": "Spinach Artichoke & Chips", "price": 420 },
-        { "name": "Charred Corn & Chips", "price": 420 },
-        { "name": "Guac & Chips", "price": 420 },
-        { "name": "Cajun Paneer Skewers", "price": 420 },
-        { "name": "Zucchini Zings", "price": 480 },
-        { "name": "Mushroom Croquettes", "price": 460 },
-        { "name": "Avocado Croquettes", "price": 480 }
+        { "name": "Corn Ribs", "price": 350 },
+        { "name": "Kare Pan", "price": 320 },
+        { "name": "Okra Chips", "price": 330 },
+        { "name": "Crispy Mushroom Chips", "price": 370 },
+        { "name": "Loaded Nachos", "price": 390 },
+        { "name": "Loaded Fries", "price": 390 },
+        { "name": "Spinach Artichoke & Chips", "price": 390 },
+        { "name": "Charred Corn & Chips", "price": 390 },
+        { "name": "Guac & Chips", "price": 390 },
+        { "name": "Cajun Paneer Skewers", "price": 400 },
+        { "name": "Zucchini Zings", "price": 400 },
+        { "name": "Mushroom Croquettes", "price": 400 },
+        { "name": "Avocado Croquettes", "price": 400 }
       ]
     },
     {
@@ -112,25 +109,25 @@
       "note": "On milk bread; multigrain or croissant bread is an upgrade",
       "addons": [
         { "label": "Multigrain bread", "price": 50 },
-        { "label": "Croissant bread", "price": 50 }
+        { "label": "Croissant bread", "price": 70 }
       ],
       "items": [
-        { "name": "Egg Sandwich", "price": 450 },
-        { "name": "Creamy Mushroom", "price": 520 },
-        { "name": "Creamy Pesto", "price": 520 },
-        { "name": "Peri Peri Paneer", "price": 550 }
+        { "name": "Egg Sandwich", "price": 400 },
+        { "name": "Creamy Mushroom", "price": 450 },
+        { "name": "Creamy Pesto", "price": 470 },
+        { "name": "Peri Peri Paneer", "price": 490 }
       ]
     },
     {
       "section": "Burger",
       "items": [
-        { "name": "Crispy Paneer", "price": 550 },
-        { "name": "Truffle Mushroom", "price": 580 }
+        { "name": "Crispy Paneer", "price": 520 },
+        { "name": "Truffle Mushroom", "price": 500 }
       ]
     },
     {
       "section": "Pizza",
-      "note": "Prices are for the thin crust base",
+      "note": "Prices are for the sourdough thin crust base",
       "addons": [
         { "label": "Puff base", "price": 100 },
         { "label": "00 Italian base", "price": 130 },
@@ -138,13 +135,13 @@
         { "label": "Extra cheese (mozzarella, cheddar or parmesan)", "price": 120 }
       ],
       "items": [
-        { "name": "Classic Margherita", "price": 580 },
-        { "name": "Farm Fresh Vege", "price": 600 },
-        { "name": "Roasted Paneer", "price": 650 },
-        { "name": "Artichoke & Spinach", "price": 680 },
-        { "name": "Spiced Pineapple & Mushroom", "price": 700 },
-        { "name": "Mushroom Arugula", "price": 700 },
-        { "name": "Four Cheese", "price": 730 }
+        { "name": "Classic Margherita", "price": 570 },
+        { "name": "Farm Fresh Vege", "price": 630 },
+        { "name": "Roasted Paneer", "price": 630 },
+        { "name": "Artichoke & Spinach", "price": 650 },
+        { "name": "Spiced Pineapple & Mushroom", "price": 650 },
+        { "name": "Mushroom Arugula", "price": 650 },
+        { "name": "Four Cheese", "price": 690 }
       ]
     },
     {
@@ -155,30 +152,30 @@
         { "label": "Extra cheese (mozzarella, cheddar or parmesan)", "price": 120 }
       ],
       "items": [
-        { "name": "Aglio e Olio", "price": 620 },
-        { "name": "Arrabbiata Blaze", "price": 620 },
-        { "name": "Mushroom Ravioli", "price": 650 },
-        { "name": "Baked Alfredo", "price": 600 },
-        { "name": "Baked Mushroom", "price": 680 },
-        { "name": "Creamy Cajun", "price": 680 },
-        { "name": "Buldak Alfredo", "price": 680 }
+        { "name": "Aglio e Olio", "price": 520 },
+        { "name": "Arrabbiata Blaze", "price": 530 },
+        { "name": "Mushroom Ravioli", "price": 590 },
+        { "name": "Baked Alfredo", "price": 560 },
+        { "name": "Baked Mushroom", "price": 590 },
+        { "name": "Creamy Cajun", "price": 590 },
+        { "name": "Buldak Alfredo", "price": 590 }
       ]
     },
     {
       "section": "Rice",
       "note": "Choice of basmati or brown rice",
       "items": [
-        { "name": "Avocado & Egg", "price": 700 },
-        { "name": "Coconut Mushroom Crème", "price": 720 },
-        { "name": "Peri Peri Paneer", "price": 750 },
-        { "name": "Cajun Paneer", "price": 750 }
+        { "name": "Avocado & Egg", "price": 690 },
+        { "name": "Coconut Mushroom Crème", "price": 690 },
+        { "name": "Peri Peri Paneer", "price": 690 },
+        { "name": "Cajun Paneer", "price": 690 }
       ]
     },
     {
       "section": "Last but not least",
       "items": [
-        { "name": "Classic Hummus & Charred Broccoli", "price": 580 },
-        { "name": "Paneer Steak & Mash", "price": 650 }
+        { "name": "Classic Hummus & Charred Broccoli", "price": 550 },
+        { "name": "Paneer Steak & Mash", "price": 550 }
       ]
     },
 
@@ -235,7 +232,8 @@
           { "label": "White Chocolate", "price": 380 }
         ] },
         { "name": "Biscoff", "price": 400 },
-        { "name": "Pistachio", "price": 400 }
+        { "name": "Pistachio", "price": 400 },
+        { "name": "Tiramisu", "price": 400 }
       ]
     },
     {
@@ -268,7 +266,9 @@
     },
     {
       "section": "Crème Coffee",
-      "note": "Add-ons (oat milk, almond milk, caramel, vanilla or hazelnut) are not priced on the menu",
+      "addons": [
+        { "label": "Oat milk, almond milk, caramel, vanilla or hazelnut", "price": 60 }
+      ],
       "items": [
         { "name": "Peanut Butter Crème", "price": 370 },
         { "name": "Caramel Crème", "price": 370 },
@@ -296,22 +296,28 @@
     },
     {
       "section": "Matcha",
+      "note": "Made with oat milk & vanilla",
       "items": [
         { "name": "Classic Matcha", "price": 350 },
         { "name": "Cold Foam Matcha", "price": 380 },
         { "name": "White Chocolate Matcha", "price": 400 },
         { "name": "Banana Cold Foam Matcha", "price": 400 },
-        { "name": "Earl Grey & Strawberry Cloud", "variants": [
+        { "name": "Earl Grey, Coconut & Strawberry Cloud", "variants": [
           { "label": "Earl Grey Cloud", "price": 400 },
+          { "label": "Coconut Cloud", "price": 400 },
           { "label": "Strawberry Cloud", "price": 400 }
         ] }
       ]
     },
     {
       "section": "Hot Chocolate",
+      "note": "Thin or thick",
       "items": [
-        { "name": "Classic Hot Chocolate", "price": 350, "note": "55% or 70% dark" },
-        { "name": "Nutella Hot Chocolate", "price": 350 },
+        { "name": "Classic Hot Chocolate", "variants": [
+          { "label": "55% dark", "price": 350 },
+          { "label": "70% dark", "price": 420 }
+        ] },
+        { "name": "Nutella Hot Chocolate", "price": 400 },
         { "name": "Mint Hot Chocolate", "price": 350 }
       ]
     },

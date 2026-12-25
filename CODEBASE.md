@@ -1,12 +1,21 @@
 # Cafe OneTen — CODEBASE
 
-Maintainer guide for the Cafe OneTen website (`https://cafeoneten.com`). Read this first; then use [`SITEMAP.md`](SITEMAP.md) for per-route detail. Written 24 Nov 2026.
+Maintainer guide for the Cafe OneTen website (`https://cafeoneten.com`). Read this first; then use [`SITEMAP.md`](SITEMAP.md) for per-route detail. Written 24 Nov 2026, last checked against the code 25 Dec 2026.
+
+## Start here (for a new session or a new maintainer)
+
+- **What it is:** the static website of a cafe in Hyderabad, plus a QR-code page for guests at the table. HTML, CSS and vanilla JS. No framework, database or login.
+- **Three parts:** public pages (`/`, `/menu/`, ...), the guest page (`/table/`), and the menu data scripts (`_data/menu/`).
+- **Before editing, read:** the hard rules in [section 1](#hard-rules) and the matching recipe in [section 6](#6-how-to-recipes).
+- **A push to `main` goes live straight away.** Do not push without the maintainer's approval.
+- **To find something:** page -> [section 3](#3-pages); script or style -> [How the code works](#how-the-code-works); what is unfinished -> [section 10](#10-open-items--owner-to-dos).
+- This guide explains the code but does not copy it. If the two disagree, the code is right: fix this file.
 
 ## Contents
 
 1. [Overview](#1-overview)
 2. [Folder map](#2-folder-map)
-3. [Pages](#3-pages)
+3. [Pages](#3-pages), incl. [How the code works](#how-the-code-works)
 4. [Diagrams](#4-diagrams)
 5. [Design system](#5-design-system)
 6. [How-to recipes](#6-how-to-recipes)
@@ -36,7 +45,7 @@ python3 -m http.server 8110
 
 ### Hard rules
 
-1. **No prices on any page.** This is a standing owner decision (May 2026). No ₹ amounts in any HTML, JSON-LD or `/table/` page. The menu *images* in the modal still show prices because they are the printed menu pages; that is accepted. The **only** text exception is `/llms-full.txt`, a dated price list written for AI assistants. It is referenced only from `/llms.txt`, never linked from an HTML page, and not in `sitemap.xml`. Reason: prices change often and are wrong in stale search snippets, but AI assistants still get asked "how much is X" and should answer from a dated source. `build_menu.py` refuses to write if it detects a price, so prices cannot leak into `menu/index.html`. Before finishing any change, grep the HTML for `₹`. Note: `llms.txt` (not `-full`) does contain a couple of aggregate figures, such as the "average cost for two"; check before editing.
+1. **No prices on any page.** This is a standing owner decision (May 2026). No dish prices in any HTML, JSON-LD or `/table/` page. (The "average cost for two, ₹1,300" and `priceRange` "₹₹" on the home page, FAQ and `llms.txt` are aggregate figures and are allowed.) The menu *images* in the modal still show prices because they are the printed menu pages; that is accepted. The **only** text exception is `/llms-full.txt`, a dated price list written for AI assistants. It is referenced only from `/llms.txt`, never linked from an HTML page, and not in `sitemap.xml`. Reason: prices change often and are wrong in stale search snippets, but AI assistants still get asked "how much is X" and should answer from a dated source. `build_menu.py` refuses to write if it detects a price, so prices cannot leak into `menu/index.html`. Before finishing any change, grep the HTML for `₹`: only `index.html` (3) and `faq/index.html` (6) should match.
 2. **Trailing-slash folder URLs everywhere.** Internal links, canonicals, sitemap entries and JSON-LD all use `/menu/`, `/visit/`, etc. (Fixed sitewide in commit `f4c5318`; a missing slash caused a Search Console redirect error.) Every page is `folder/index.html`.
 3. **Bump the `?v=` cache-busters on every asset change.** CSS and JS are cached for a month and images for a year (see [section 9](#9-caching-and-deploy)). If you edit a file and do not change its `?v=` in every page that references it, returning visitors keep the old copy.
 
@@ -69,17 +78,20 @@ Version-2/
 ├── fonts/                     Self-hosted woff2 (Cormorant Garamond, Jost, Dancing Script)
 │                              fonts.css here is NOT referenced by any page (check before deleting)
 ├── img/
-│   ├── heroes/                Hero WebPs: hero-day-*, menu-hero-nov-* (current), menu-hero-* (old, kept),
+│   ├── heroes/                Hero WebPs: hero-day-*, menu-hero-* (current, undated), menu-hero-nov-* (old, kept),
 │   │                          story/visit/faq heroes (desktop + mobile)
 │   ├── dishes/                Dish photos (WebP): home signature dishes + /table/ recommendations
-│   │                          (14 Dec-2026 dishes/drinks + 3 "-sq" square crops for the rec cards)
+│   │                          (26 files, incl. 3 "-sq" square crops for the rec cards)
 │   ├── gallery/               33 gallery-page photos from the Dec 2026 client shoot (WebP, EXIF baked)
 │   ├── interior/              4 interior/exterior shots (home + gallery "space")
 │   ├── menu-pages/            Menu modal pages: food-1..11, bev-1..5, dessert-1..6 (WebP)
 │   ├── logo/ favicon/ og/ story/    logo, icons (+manifest icons), OG image 1200x630, story images
-├── src-assets/                NOT served. Source masters (see src-assets/README.md)
-│   ├── oneten-white-logo-master.png (6250x6250), dish JPEGs, November hero poster PNGs
+├── src-assets/                Source masters, not used by any page (see src-assets/README.md).
+│   │                          In git, so it is deployed, but .htaccess blocks it from the web
+│   ├── oneten-white-logo-master.png (6250x6250), dish JPEGs, root-beer-float.png, November hero poster PNGs
 │   └── qr/                    oneten-table-qr.svg (print) + .png -> https://cafeoneten.com/table/
+│                              print/ = ready-to-print cards and stickers (PDF); table-card.html and
+│                              sticker/sticker.html = their sources
 ├── _data/                     Build sources; blocked from the web by .htaccess
 │   ├── menu/                  menu-data.json, prices.json, build_menu.py, build_llms_full.py, README.md
 │   └── feedback/README.md     How the Google Form feedback is wired
@@ -87,7 +99,7 @@ Version-2/
 ├── robots.txt  sitemap.xml  sitemap-images.xml  llms.txt  llms-full.txt  manifest.json
 ├── SITEMAP.md                 Route-by-route detail (kept; this file does not duplicate it)
 ├── plan.md                    Plan for the /table/ + gallery work (Nov 2026)
-├── OneTen Menu.pdf, OneTen Menu November.pdf   Canva exports, gitignored (41-48 MB)
+├── OneTen Menu*.pdf           Canva exports (41-48 MB) + "OneTen Menu 2027 (small).pdf" for sharing; gitignored
 └── Google Search Console/, cafeoneten.com-Coverage-*/, .playwright-cli/   gitignored exports/logs
 ```
 
@@ -103,13 +115,13 @@ Detail for each route is in [SITEMAP.md](SITEMAP.md). "Nav" means the top nav an
 |---|---|---|---|---|---|
 | `/` | `index.html` | Home: hero, story, signature dishes, menu modal entry, reviews, visit | index | logo link | yes |
 | `/menu/` | `menu/index.html` | Menu viewer (modal), price-free text menu, Menu JSON-LD | index | yes | yes |
-| `/gallery/` | `gallery/index.html` | 10 photos, filters, lightbox | index | yes | yes |
+| `/gallery/` | `gallery/index.html` | 53 photos (18 food, 18 desserts, 17 space), filters, lightbox | index | yes | yes |
 | `/visit/` | `visit/index.html` | Hours, map, booking buttons | index | yes | yes |
 | `/story/` | `story/index.html` | Brand story | index | yes ("Our Story") | yes |
 | `/faq/` | `faq/index.html` | 15 FAQs + FAQPage schema | index | yes | yes |
 | `/privacy/` | `privacy/index.html` | Privacy policy | index (no snippet directives) | footer | yes |
 | `/404` | `404.html` | Error page (`ErrorDocument 404`) | noindex, follow | no | no |
-| `/table/` | `table/index.html` | Guest landing from QR | **noindex, nofollow** | no | **no** |
+| `/table/` | `table/index.html` | Guest landing from QR: recommendations, menu, Instagram, review, feedback, Wi-Fi, games | **noindex, nofollow** | no | **no** |
 | `/table/feedback/` | `table/feedback/index.html` | Anonymous feedback to Google Form | noindex, nofollow | no | no |
 | `/table/games/sudoku/` | `table/games/sudoku/index.html` | Sudoku | noindex, nofollow | no | no |
 | `/table/games/tic-tac-toe/` | `table/games/tic-tac-toe/index.html` | Tic-Tac-Toe | noindex, nofollow | no | no |
@@ -117,6 +129,51 @@ Detail for each route is in [SITEMAP.md](SITEMAP.md). "Nav" means the top nav an
 | `/llms-full.txt` | `llms-full.txt` | Dated price list for AI (only price source) | n/a | no | no |
 
 The `/table/` pages deliberately have no site nav or footer; only a slim logo header, a "Visit cafeoneten.com" link and a sticky bottom bar.
+
+### How the code works
+
+**Shared page parts.** There are no templates or includes. The nav, mobile menu, footer and sticky mobile Call/WhatsApp bar are copied into each public page, so a change to one must be made in all of them (`grep -rl nav-links --include='*.html' .` lists the 8 files).
+
+**Page sections, in order**
+
+| Page | Sections |
+|---|---|
+| Home | `#hero`, marquee, `#story`, `#food` (signature dishes), `#menu-gallery` (3 cards that open the menu viewer), `#menuModal`, `#experience`, `#menu-home`, `#reviews`, footer |
+| Menu | poster hero, `#menu-gallery`, `.menu-page-section` (generated text menu), `#menuModal`, CTA strip, footer |
+| Gallery | filter buttons, photo grid, `<dialog id="galleryLightbox">` |
+| Story, FAQ, Visit | page hero, content, footer (Story and FAQ also have a CTA strip) |
+
+**`js/main.js`** (all public pages): independent self-running blocks. Each one stops quietly if its elements are not on the page.
+
+| Block | What it does |
+|---|---|
+| Hero slider | Inactive today: the home hero has one image and no dots, so it exits at once |
+| Custom cursor | Gold dot and ring that follow the mouse. The site hides the native cursor, so a `<dialog>` must set `cursor: auto` |
+| Nav scroll | Adds `.scrolled` to `#nav` after 60px |
+| Reveal | Adds `.visible` to `.reveal*` elements as they scroll into view |
+| Counters | Counts `.counter` up to its `data-target` |
+| Smooth scroll | For same-page `#` links |
+| Reviews slider | Prev/next, dots, auto-play; pauses on hover and touch |
+| Menu modal | `MENUS` data plus the viewer: tabs, arrows, dots, swipe, keyboard (Esc, left, right). Below 768px it shows `pages` (one at a time), otherwise `spreads` (two side by side). Images load only when shown, apart from the first of each tab |
+| Hamburger | Opens and closes the mobile menu |
+| FAQ accordion | One answer open at a time |
+
+**`js/gallery.js`** (`/gallery/`): filters by `data-cat`, and a lightbox that loads the full image from the link's `href`.
+
+**`js/table.js`** (`/table/`, `/table/feedback/`): time-of-day greeting, recommendation cards from `RECOMMENDATIONS`, Wi-Fi dialog with copy buttons, and the feedback form built from `FEEDBACK.questions`. The form needs at least one answer, checks the optional phone number (10 digits), ignores bots through a hidden `#fb-website` field, then posts to Google and shows the thank-you message.
+
+**`js/games/`** (ES modules): rules are kept apart from the screen, so they can be tested without a browser.
+
+| File | Role |
+|---|---|
+| `sudoku-bank.js` | Puzzles by difficulty (easy, medium, hard) |
+| `sudoku-logic.js` | Grid rules, conflicts, solved check |
+| `sudoku-game.js` | Game state: `newState`, `reducer`, save and restore |
+| `sudoku-ui.js` | `mountSudoku(root)`: draws the board; saves progress in localStorage `oneten-sudoku-v1` |
+| `tictactoe-logic.js` | Rules and computer player: hard is unbeatable (minimax), easy is mostly random |
+| `tictactoe-ui.js` | `mountTicTacToe(root)`: draws the board; saves the mode in localStorage `oneten-tictactoe-mode` |
+
+**`css/style.css`** (about 1,970 lines): `/* ── NAME ── */` headings mark each block: fonts, tokens, nav, heroes, home sections, menu text, FAQ, 404, footer, menu gallery and modal, hamburger, responsive, gallery page. Main breakpoints: 1024, 768 and 600px. Animations respect `prefers-reduced-motion`.
 
 ---
 
@@ -157,7 +214,7 @@ graph TD
 
 ```mermaid
 graph LR
-    PDF["Canva PDF<br/>OneTen Menu November.pdf"] -->|"pdftoppm + WebP"| PAGES["img/menu-pages/*.webp"]
+    PDF["Canva PDF<br/>OneTen Menu 2027.pdf"] -->|"pdftoppm + WebP"| PAGES["img/menu-pages/*.webp"]
     PAGES --> MENUS["MENUS in js/main.js"]
     MENUS --> MODAL["Menu modal<br/>home + /menu/"]
     PDF -.->|"transcribe by hand"| MD["_data/menu/menu-data.json"]
@@ -175,13 +232,13 @@ ASCII: `PDF -> img/menu-pages -> MENUS -> modal`; `menu-data.json -> build_menu.
 graph TD
     QR["QR on table<br/>src-assets/qr/"] --> T["/table/"]
     T --> R1["1-3 Food, Drink, Dessert recommendations<br/>(js/table.js RECOMMENDATIONS)"]
-    T --> R2["2 Leave feedback"]
-    T --> R3["3 View menu"]
-    T --> R4["4 Wi-Fi sheet (dialog)"]
-    T --> R5["5 Google review"]
-    T --> R6["6 Sudoku"]
-    T --> R7["7 Tic-Tac-Toe"]
-    T --> R8["8 Instagram"]
+    T --> R3["4 View menu"]
+    T --> R8["5 Instagram"]
+    T --> R5["6 Google review"]
+    T --> R2["7 Leave feedback"]
+    T --> R4["8 Wi-Fi sheet (dialog)"]
+    T --> R6["9 Sudoku"]
+    T --> R7["10 Tic-Tac-Toe"]
     R2 --> FB["/table/feedback/"]
     R3 --> MENU["/menu/"]
     R5 --> GR["Google review page"]
@@ -191,9 +248,40 @@ graph TD
     T --- BAR["Bottom bar: Menu, Review, Play, Directions"]
 ```
 
-Row order follows the page; the bottom bar links to `/menu/`, the review link, `/table/games/sudoku/` and the Maps link.
+Row order (set 25 Dec 2026 by the owner) is the order of the `<li>` blocks in `table/index.html`: View Menu, Instagram, Google review, Anonymous feedback, Wi-Fi, Sudoku, Tic-Tac-Toe. To reorder, move whole `<li>` blocks; nothing in the JS depends on the order. The bottom bar links to `/menu/`, the review link, `/table/games/sudoku/` and the Maps link.
 
-### (d) Feedback flow
+### (d) Which files each page loads
+
+```mermaid
+graph LR
+    PUB["Public pages<br/>home, menu, gallery, visit,<br/>story, faq, privacy, 404"] --> ST["css/style.css"]
+    PUB --> MJ["js/main.js"]
+    GAL["/gallery/"] --> GJ["js/gallery.js"]
+    MJ --> MP["img/menu-pages/"]
+    TB["/table/ and<br/>/table/feedback/"] --> TC["css/table.css"]
+    TB --> TJ["js/table.js"]
+    GM["/table/games/*"] --> TC
+    GM --> GC["css/games.css"]
+    GM --> UI["js/games/*-ui.js"]
+    UI --> LG["js/games/*-logic.js,<br/>sudoku-game.js, sudoku-bank.js"]
+    ST --> FO["fonts/"]
+    TC --> FO
+```
+
+### (e) From edit to live site
+
+```mermaid
+graph LR
+    E["Edit files"] --> V["Bump ?v= on<br/>changed assets"]
+    V --> L["Check at<br/>localhost:8110"]
+    L --> A["Maintainer approves"]
+    A --> P["Push to main<br/>on GitHub"]
+    P --> H["Hostinger pulls<br/>automatically"]
+    H --> S["cafeoneten.com"]
+    S --> G["Resubmit sitemap in<br/>Search Console"]
+```
+
+### (f) Feedback flow
 
 ```mermaid
 graph LR
@@ -263,16 +351,18 @@ Inline SVG in the HTML (no icon font, no sprite file, no external requests). Cop
 
 ### Update the menu from a new PDF
 
-This is what the November 2026 refresh did (`OneTen Menu November.pdf`, 26 pages, dated 14 Nov 2026).
+Last done for `OneTen Menu 2027.pdf` (26 pages, exported 25 Dec 2026). **First diff the new PDF against the previous one** (`pdftotext -layout` + `diff`) and re-export only the pages that changed.
+
+PDF page -> image (November and 2027 PDFs): p3-8 = `dessert-1..6`, p9-13 = `bev-1..5`, p14-17 = `food-1..4`, p18-19 = `food-5..6`, p21-25 = `food-7..11`. **p20 is skipped**: it repeats the Fresh Bread page (p17).
 
 1. **Export pages.** Per `src-assets/README.md`:
-   `pdftoppm -r 150 -f N -l N -png -singlefile 'OneTen Menu November.pdf' out`, then save as WebP (`quality=82, method=6`, about 1241x1755). Name them `food-1..N`, `bev-1..N`, `dessert-1..N` in `img/menu-pages/`; delete any pages no longer used (November removed `bev-6/7`). Skip Welcome/Index/story pages.
-2. **Update `MENUS` in `js/main.js`** (starts around L234). Each section (`food`, `bev`, `dessert`) has `pages` (mobile: one portrait page at a time) and `spreads` (desktop: arrays of one or two pages shown side by side). Re-pair spreads so the section poster opens a spread. Give **every** image ref a new `?v=` (currently `?v=2611`).
+   `pdftoppm -r 150 -f N -l N -png -singlefile 'OneTen Menu 2027.pdf' out`, then save as WebP (`quality=82, method=6`, about 1241x1755). Name them `food-1..N`, `bev-1..N`, `dessert-1..N` in `img/menu-pages/`; delete any pages no longer used (November removed `bev-6/7`). Skip Welcome/Index/story pages.
+2. **Update `MENUS` in `js/main.js`** (starts around L234). Each section (`food`, `bev`, `dessert`) has `pages` (mobile: one portrait page at a time) and `spreads` (desktop: arrays of one or two pages shown side by side). Re-pair spreads so the section poster opens a spread. Give **every** image ref a new `?v=` (currently `?v=2612`), then bump `main.js?v=` on **all 8 pages** that load it, or returning visitors keep the old menu for up to a month.
 3. **Update the page previews** (gallery cards and counts) in `index.html` and `menu/index.html`, using the new `?v=`. Tab counts are computed by `updateTabCounts()`, which iterates the `MENUS` keys.
 4. **Edit the text-menu data:** `_data/menu/menu-data.json` (names, descriptions, tags only; no prices). Run
    `python3 -I _data/menu/build_menu.py`
    It rewrites the blocks between `<!-- MENU:TEXT:START/END -->` and `<!-- MENU:JSONLD:START/END -->` in `menu/index.html`, and refuses to write if it finds a price. Safe to re-run.
-5. **Update prices:** edit `_data/menu/prices.json` (bump `as_of` and `source`), update the "Prices as of ..." wording in `_data/menu/build_llms_full.py` and the date mention in `llms.txt`, then
+5. **Update prices:** edit `_data/menu/prices.json` (bump `as_of` and `source`), then (the "Prices as of" line is generated from `as_of`) run
    `python3 -I _data/menu/build_llms_full.py`
 6. **Update `llms.txt`, `SITEMAP.md`** descriptions and any hours the PDF states (November: breakfast Mon-Thu 8-5, Fri-Sun 8-1).
 7. **Bump `?v=`** on `css/style.css` if CSS changed (all pages) and on every menu image ref (`MENUS`, previews).
@@ -284,33 +374,35 @@ This is what the November 2026 refresh did (`OneTen Menu November.pdf`, 26 pages
 
 1. Edit `RECOMMENDATIONS` at the top of `js/table.js`. It has three lists: `food`, `drinks`, `desserts`. Each entry: `name` (required), optional `img` (with `?v=`), `w`, `h` (image pixel size, avoids layout shift) and `badge` (chip text; defaults to "Bestseller").
 2. **No photo yet?** Leave out `img`: the card shows a gold line icon (plate, cup or cake) on espresso instead.
-3. Counts are automatic: the `1/4` counters and the "Four drinks we love right now" subtitle come from each list's length. An **empty list hides its row**.
+3. The `1/5` counters are automatic (from each list's length). The row subtitles ("What we love pouring") are plain text in `table/index.html`. An **empty list hides its row**.
 4. `table/index.html` holds only the three empty `<ul data-recs="food|drinks|desserts">` lists; all cards are rendered by JS, so there is nothing to mirror in HTML.
 5. New photo: put a WebP in `img/dishes/` named `<dish>-cafe-oneten.webp` (JPEG master in `src-assets/`).
-6. Bump `table.js?v=` on `/table/` and `/table/feedback/` (currently `2612b`).
+6. Bump `table.js?v=` on `/table/` and `/table/feedback/` (currently `2612c`).
 
-Current picks (Dec 2026, from the client): food (Truffle Mushroom Burger, Artichoke & Spinach Pizza, Aglio e Olio Spaghetti, Cajun Paneer Rice Bowl, Paneer Steak & Mash), drinks (Mont Blanc, Earl Grey Cloud Matcha, Pistachio Latte, 100 Plus — Root Beer Float pending a photo), desserts (Pistachio Raspberry, Medovik, Lamington, Crème Brûlée, Belgian Slice). The 3 food cards use **square crops** (`<dish>-sq-cafe-oneten.webp`, 900×900) so wide platter shots aren't cropped awkwardly; the gallery keeps the full versions.
+Current picks (Dec 2026, from the client): food (Truffle Mushroom Burger, Artichoke & Spinach Pizza, Aglio e Olio Spaghetti, Cajun Paneer Rice Bowl, Paneer Steak & Mash), drinks (Mont Blanc, Earl Grey Cloud Matcha, Pistachio Latte, 100 Plus, Root Beer Float), desserts (Pistachio Raspberry, Medovik, Lamington, Crème Brûlée, Belgian Slice). The 3 food cards use **square crops** (`<dish>-sq-cafe-oneten.webp`, 900×900) so wide platter shots aren't cropped awkwardly; the gallery keeps the full versions.
 
 ### Change the feedback questions
 
 Follow [`_data/feedback/README.md`](_data/feedback/README.md). In short: edit the Google Form first, then the `FEEDBACK.questions` array in `js/table.js` (`key`, `type`, `label`, `entry`), then bump `table.js?v=`. Question types: `scale`, `text`, `phone`, `choice`.
+
+Current questions: Food, Coffee & drinks, Service, Ambience, Value for money (1-10 meters), an optional comment and an optional contact number. The owner has mentioned removing something here; details to follow (see [open items](#10-open-items--owner-to-dos)).
 
 ### Change Wi-Fi, review link, Maps, Instagram
 
 | What | Where |
 |---|---|
 | Wi-Fi name and password (currently `OneTen First Floor` / `thankyou110`) | `table/index.html`, the `#wifi-sheet` dialog: both the visible `<p class="cf-value">` **and** the `data-copy="..."` attribute on each Copy button |
-| Google review link (now the official `https://g.page/r/CSrKRDuavDqUEAE/review`) | `table/index.html`, review row (about L144) **and** the bottom-bar review link (about L255) |
+| Google review link (now the official `https://g.page/r/CSrKRDuavDqUEAE/review`) | `table/index.html`, review row (about L132) **and** the bottom-bar review link (about L255) |
 | Maps link (Directions) | `https://maps.app.goo.gl/hsdGhktTJDioT9mF8` in the `/table/` bottom bar, plus the home/visit/nav pages (11 occurrences across the site; use a find-and-replace) |
 | Instagram | `https://www.instagram.com/cafe.oneten/` (17 occurrences across public pages, `/table/` and JSON-LD `sameAs`; the real handle is `cafe.oneten`) |
 | Booking links | Dineout (Swiggy), Zomato, EazyDiner: see [section 8](#8-links-and-accounts); they repeat on most pages |
 
 ### Swap the menu hero poster
 
-1. Put the source PNG in `src-assets/` and export WebPs with `cwebp -q 82` to `img/heroes/` (current: `menu-hero-nov-desktop.webp` 1672x941, `menu-hero-nov-mobile.webp` 851x1847).
-2. In `menu/index.html` change the two `<link rel="preload" as="image" ...>` lines (about L37-38) and the `<picture>` `<source>`/`<img>` (about L977-980), including `width`/`height` and the `alt` text, with a new `?v=`.
-3. The poster currently says "November Edition"; see [open items](#10-open-items--owner-to-dos).
-4. **Keep the old files:** `menu-hero-desktop.webp` and `menu-hero-mobile.webp` (the July poster) stay in `img/heroes/` so you can revert by pointing back at them.
+1. Put the source PNG in `src-assets/` and export WebPs with `cwebp -q 82` to `img/heroes/` (current: `menu-hero-desktop.webp` 1672x941, `menu-hero-mobile.webp` 852x1846).
+2. In `menu/index.html` change the two `<link rel="preload" as="image" ...>` lines (about L37-38) and the `<picture>` `<source>`/`<img>` (about L982-984), including `width`/`height` and the `alt` text, with a new `?v=`.
+3. The current poster just says "Menu", so it does not go out of date.
+4. **Keep the old files:** the November Edition poster (`menu-hero-nov-*.webp`) stays in `img/heroes/`.
 
 ### Add a gallery photo
 
@@ -340,7 +432,7 @@ Runs `tests/sudoku.test.mjs` and `tests/tictactoe.test.mjs` with Node's built-in
 
 ### Regenerate the QR code
 
-The QR encodes `https://cafeoneten.com/table/`. Files: `src-assets/qr/oneten-table-qr.svg` (use for print, scales cleanly) and `oneten-table-qr.png`. To regenerate, use any QR generator with that exact URL (trailing slash) and overwrite both files. How the current files were generated is not recorded here: TBD. Always scan a printout before sending it to print.
+The QR encodes `https://cafeoneten.com/table/`. Files: `src-assets/qr/oneten-table-qr.svg` (use for print, scales cleanly) and `oneten-table-qr.png`. To regenerate, use any QR generator with that exact URL (trailing slash) and overwrite both files. How the current files were generated is not recorded. The print files in `src-assets/qr/print/` contain the QR too, so re-export them if it changes. Always scan a printout before sending it to print.
 
 ---
 
@@ -397,10 +489,10 @@ The Google Form and its response Sheet **belong to the site maintainer's Google 
 
 - `Options -Indexes`; `ErrorDocument 404 /404.html`.
 - One-hop 301 to `https://cafeoneten.com` for HTTP and `www.`.
-- `_data/` returns 403 (`RewriteRule ^_data(/|$) - [F,L]`). Menu sources, `prices.json` and the feedback README are never public.
+- `_data/`, `src-assets/` and all `*.md` files return 403. Menu sources, `prices.json` and the feedback README are never public.
 - Clean URLs for `menu|visit|story|faq`.
 - `.txt` served as UTF-8 plain text.
-- Security headers: X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, and a CSP (`default-src 'self'`; images/frames only from google.com and maps.google.com; `style-src` and `script-src` allow `'unsafe-inline'`; `connect-src 'self' https://docs.google.com` (feedback form); `form-action 'self'`). **Any new third-party resource must be added to the CSP** (see the feedback caveat in section 4d).
+- Security headers: X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, and a CSP (`default-src 'self'`; images/frames only from google.com and maps.google.com; `style-src` and `script-src` allow `'unsafe-inline'`; `connect-src 'self' https://docs.google.com` (feedback form); `form-action 'self'`). **Any new third-party resource must be added to the CSP** (see the feedback caveat in section 4f).
 - Gzip for text types.
 - **Cache:** images (webp, jpeg, png, svg, ico, gif) and fonts: 1 year, `immutable`. CSS and JS: 1 month (`max-age=2592000`). HTML: no explicit rule.
 
@@ -409,16 +501,18 @@ The Google Form and its response Sheet **belong to the site maintainer's Google 
 | Asset | Value | Where used |
 |---|---|---|
 | `css/style.css` | `?v=2612b` | 15 refs, all public pages (bumped for the menu poster-hero mobile overlap fix) |
-| `js/main.js`, `js/gallery.js` | `?v=2611` | public pages |
+| `js/main.js` | `?v=2612` | 8 public pages |
+| `js/gallery.js` | `?v=2611` | `/gallery/` |
 | `css/table.css` | `?v=2611j` | 4 refs, `/table/*` |
 | `css/games.css` | `?v=2611e` | 2 game pages |
-| `js/table.js` | `?v=2612b` | `/table/`, `/table/feedback/` |
-| Menu/dish/hero images | `?v=2611` | `MENUS` in `main.js` (37 refs), page previews, menu hero |
+| `js/table.js` | `?v=2612c` | `/table/`, `/table/feedback/` |
+| Menu page images | `?v=2612` | `MENUS` in `main.js`, page previews |
+| Menu hero | `?v=2611` | `/menu/` |
 | `RECOMMENDATIONS` + gallery images | `?v=2612` | `js/table.js` recs, `img/gallery/*` and `img/dishes/*` on `/gallery/` (lamp-lit-tables is `?v=2612b` — re-rotated) |
 
 Convention: `YYMM` plus a letter that increments per change (`2611c` -> `2611d`). When you change a file, change the string in **every** page that references it (`grep -rn "style.css?v=" --include=index.html .`).
 
-**Deploy.** Hosting is Hostinger (Apache). **Deploy = push to GitHub `main`:** the repo is connected to Hostinger, which auto-pulls on push, so a push to `main` updates the live site — no manual upload. No other CI. Gitignored items (`*.pdf`, `Google Search Console/`, `.playwright-cli/`) are not in the repo so they never deploy; `_data/` is committed but `.htaccess` blocks it from the web. The client's source photos live outside the repo in `../Mahesh/` (not committed).
+**Deploy.** Hosting is Hostinger (Apache). **Deploy = push to GitHub `main`:** the repo is connected to Hostinger, which auto-pulls on push, so a push to `main` updates the live site — no manual upload. No other CI. Gitignored items (`OneTen Menu*.pdf`, `Google Search Console/`, `.playwright-cli/`) are not in the repo so they never deploy; `_data/` is committed but `.htaccess` blocks it from the web. `*.md` and `src-assets/` are blocked the same way. **Everything else in git is public once pushed.** The client's source photos live outside the repo in `../Mahesh/` (not committed).
 
 **Git.** Remote `https://github.com/mahesh9403/Cafe-110-v2`, branch `main`. Commit pages, assets and `_data/`; PDFs and exports are gitignored.
 
@@ -428,16 +522,21 @@ Convention: `YYMM` plus a letter that increments per change (`2611c` -> `2611d`)
 
 From `../tasks/todo.md` and `plan.md`:
 
-- [x] **Real recommendations + drink photos.** Done Dec 2026 from the client shoot (see "Change the recommendations"). Remaining: **Root Beer Float drink photo** — the 5th drink is omitted until its photo arrives.
+- [x] **Real recommendations + drink photos.** Done Dec 2026 from the client shoot (see "Change the recommendations"). Root Beer Float (5th drink) added 25 Dec 2026.
 - [x] **Real Wi-Fi name and password.** Now `OneTen First Floor` / `thankyou110` in `table/index.html`.
 - [x] **Official `g.page/r/...` review link.** Now `https://g.page/r/CSrKRDuavDqUEAE/review` in both places.
 - [x] **Real gallery photos.** Done Dec 2026 — 53 photos from the client shoot in `img/gallery/` (+ some `img/dishes/`, `img/interior/`). "Coming soon" note removed. Owner may still prune the set.
 - [ ] **Gallery grid serves full-size images (page ~6 MB fully scrolled, still < 9 MB).** Optional optimization deferred (owner decided it's fine): 600px thumbnails for the grid would cut it to ~1 MB with no quality loss, since the lightbox loads the full image from the `<a href>`.
-- [ ] **Evergreen menu hero badge.** The poster reads "November Edition"; replace with wording that does not expire.
+- [x] **Evergreen menu hero badge.** Done Dec 2026: back to the undated "Menu" poster.
+- [ ] **2027 menu questions for the cafe:** does "Made with Oat Milk & Vanilla" cover every matcha (Classic is listed as water/milk)? Cajun Paneer rice lost its Bestseller label in the PDF but its `/table/` card still says Bestseller (the default chip). PDF typos: "Plese select", "Creame".
 - [ ] **Menu questions for the cafe:** p17 vs p20 avocado-toast add-on (p17 "Sunny side up" vs p20 "Mushrooms or Sunny side up"; text menu follows p17); nut icons on Pandan Kaya Toast, Mushroom Toast, Bread Basket, Harvest Pumpkin Soup, Mediterranean Greek (and Thick Toast, tagged from its description); Okra Chips peanut mention dropped.
 - [ ] **Google Form header image** (cosmetic, on the form itself).
 - [ ] **QR print:** print and scan-test the QR from `src-assets/qr/`.
-- [ ] **Pre-existing, untouched:** home meta/OG/schema and `<h1 class="sr-only">` still say "All-Vegetarian" and the FAQ schema answers "100% vegetarian" while the visible FAQ says eggs and dairy are served; home signature-dish gallery and `llms.txt` still list Fruit Cake Slice (not on the November menu); menu modal focus-trap/tabpanel gaps; home has no `<h1>`.
+- [ ] **Pre-existing, untouched:** home meta/OG/schema and `<h1 class="sr-only">` still say "All-Vegetarian" and the FAQ schema answers "100% vegetarian" while the visible FAQ says eggs and dairy are served; home signature-dish gallery and `llms.txt` still list Fruit Cake Slice (not on the 2027 menu); menu modal focus-trap/tabpanel gaps.
+- [x] **Internal docs were public.** Fixed 25 Dec 2026: `.htaccess` returns 403 for `*.md` and `src-assets/`.
+- [ ] **Anonymous feedback page:** the owner wants something removed; details to follow.
+- [ ] **Confirm the Root Beer Float photo.** The supplied photo shows a pale green milky drink, which does not look like root beer with ice cream.
+- [ ] **Average cost for two (₹1,300):** still right with the 2027 prices? Home, FAQ and `llms.txt`.
 - [ ] **After deploy:** submit one test on the live `/table/feedback/` page, check the row lands in the Sheet, then delete it.
 
 ---
@@ -446,10 +545,12 @@ From `../tasks/todo.md` and `plan.md`:
 
 | Date | Change |
 |---|---|
-| 3 Dec 2026 | Fix: on mobile (≤768px) the menu **poster hero** was clamped to one viewport (`.page-hero{height:100svh}` outranked `.page-hero--poster{height:auto}` by source order at equal specificity), so with `overflow:visible` the poster bottom and the "Book on Dineout" band spilled over `#menu-gallery`. Changed the poster selector to `.page-hero.page-hero--poster` (double class) so it wins at every breakpoint. Pre-existing since the poster hero (`9fbaec7`). Cache buster `style.css` → `2612b`. |
-| 2 Dec 2026 | Real content from the client Drive shoot: `RECOMMENDATIONS` (5 food / 4 drinks / 5 desserts, 3 food cards use square crops), real Wi-Fi + official `g.page` review link on `/table/`, and a 53-photo `/gallery/` from `img/gallery/` (+ dishes/interior). Fixes: lightbox cursor over the modal `<dialog>` (`style.css`), lamp-lit-tables EXIF rotation (`sips -Z` had dropped it), `sitemap-images.xml` regenerated to match. Cache busters `style.css` `2612a`, `table.js` `2612b`, new images `?v=2612`. |
+| 25 Dec 2026 | 2027 menu (`OneTen Menu 2027.pdf`): 11 menu-page WebPs re-exported, `menu-data.json` and `prices.json` updated (Tiramisu latte and Coconut Cloud matcha added, five Bestseller tags removed), undated menu hero restored, menu images and `main.js` at `?v=2612`; `/table/` rows reordered (menu, Instagram, review, feedback, Wi-Fi, games) and Root Beer Float added as the 5th drink; `.gitignore` now covers `OneTen Menu*.pdf`; `.htaccess` blocks `*.md` and `src-assets/`. |
+| 3 Dec 2026 | `a0efa25`: Fix: on mobile (≤768px) the menu **poster hero** was clamped to one viewport (`.page-hero{height:100svh}` outranked `.page-hero--poster{height:auto}` by source order at equal specificity), so with `overflow:visible` the poster bottom and the "Book on Dineout" band spilled over `#menu-gallery`. Changed the poster selector to `.page-hero.page-hero--poster` (double class) so it wins at every breakpoint. Pre-existing since the poster hero (`9fbaec7`). Cache buster `style.css` → `2612b`. |
+| 2 Dec 2026 | `3c8fa53`: Real content from the client Drive shoot: `RECOMMENDATIONS` (5 food / 4 drinks / 5 desserts, 3 food cards use square crops), real Wi-Fi + official `g.page` review link on `/table/`, and a 53-photo `/gallery/` from `img/gallery/` (+ dishes/interior). Fixes: lightbox cursor over the modal `<dialog>` (`style.css`), lamp-lit-tables EXIF rotation (`sips -Z` had dropped it), `sitemap-images.xml` regenerated to match. Cache busters `style.css` `2612a`, `table.js` `2612b`, new images `?v=2612`. |
+| 25 Nov 2026 | `bcdcda0`, `2f725cc`: `/table/` recommendations split into Food, Drinks and Desserts rows under the "OneTen recommendations" heading. |
 | 24 Nov 2026 | `9fbaec7`: November menu (22 menu-page WebPs, `MENUS`, text menu and JSON-LD from `menu-data.json`), November poster hero, AI price list (`prices.json`, `llms-full.txt`), `/table/` QR section (recommendations, Wi-Fi, review, Sudoku, Tic-Tac-Toe), `/gallery/` page, QR assets. |
-| 24 Nov 2026 | Feedback wired to a Google Form (`FEEDBACK` config in `js/table.js`, `_data/feedback/README.md`) and `table.css`/page tweaks. **Uncommitted at the time of writing**: `css/table.css`, `js/table.js`, the `/table/` pages and `_data/feedback/`. This `CODEBASE.md` was added the same day. |
+| 24 Nov 2026 | Feedback wired to a Google Form (`FEEDBACK` config in `js/table.js`, `_data/feedback/README.md`) and `table.css`/page tweaks. `543c4d5`; this `CODEBASE.md` was added in the same commit. |
 | 25 Jul 2026 | `a1198d4` source masters moved to `src-assets/`, GSC exports gitignored; `91da1fa` menu refresh from the July PDF, Desserts tab added. |
 | 1 Jun 2026 | `f4c5318` trailing slashes added to all internal links. |
 | 28 May 2026 | `5537280` `llms.txt` added; `113a242` sitemap trailing-slash fix for GSC. |

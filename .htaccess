@@ -12,6 +12,10 @@ RewriteRule ^ https://cafeoneten.com%{REQUEST_URI} [R=301,L]
 # Build sources (menu data/script) are not for public serving
 RewriteRule ^_data(/|$) - [F,L]
 
+# Internal docs and source artwork are deployed with the repo but not public
+RewriteRule ^src-assets(/|$) - [F,L]
+RewriteRule \.md$ - [F,NC,L]
+
 # Clean URLs: /menu → /menu/index.html
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
